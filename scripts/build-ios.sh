@@ -7,13 +7,16 @@
 #   scripts/build-ios.sh --test       # …then run the UI tests in a simulator
 #   scripts/build-ios.sh --device     # device build, signed if Config/Local.xcconfig names a team
 #   scripts/build-ios.sh --framework  # only the framework and project; then open apps/ios/Bible.xcodeproj
+#   scripts/build-ios.sh --store      # App Store Connect archive and export; store bundle ID; never uploads
+#   scripts/build-ios.sh --store --upload   # …and upload it (needs an App Store Connect API key)
 #
 #   SIMULATOR="iPhone 17 Pro"  the simulator to use (default: one of its own, "Bible iPhone")
 #   TESTS="BibleUITests/testSwitchesTranslation Screenshots"  only these tests
 #   CONFIGURATION=Debug        Swift build configuration (default Release; the core is always release)
+#   STORE_ID / STORE_TEAM      the store bundle ID and signing team (defaults below)
 set -euo pipefail
 
-usage() { sed -n '2,14s/^# \{0,1\}//p' "$0" >&2; }
+usage() { sed -n '2,17s/^# \{0,1\}//p' "$0" >&2; }
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
   echo "build-ios.sh must run on macOS with Xcode" >&2
@@ -24,18 +27,30 @@ RUN=0
 TEST=0
 DEVICE=0
 FRAMEWORK_ONLY=0
+STORE=0
+UPLOAD=0
 for arg in "$@"; do
   case "$arg" in
     --run) RUN=1 ;;
     --test) TEST=1 ;;
     --device) DEVICE=1 ;;
     --framework) FRAMEWORK_ONLY=1 ;;
+    --store) STORE=1 ;;
+    --upload) UPLOAD=1 ;;
     -h | --help) usage; exit 0 ;;
     *) usage; exit 1 ;;
   esac
 done
 if [[ "$DEVICE" == 1 && ("$RUN" == 1 || "$TEST" == 1) ]]; then
   echo "--run and --test use a simulator; install device builds from Xcode" >&2
+  exit 1
+fi
+if [[ "$STORE" == 1 && ("$RUN" == 1 || "$TEST" == 1 || "$DEVICE" == 1 || "$FRAMEWORK_ONLY" == 1) ]]; then
+  echo "--store archives on its own: no --run, --test, --device or --framework with it" >&2
+  exit 1
+fi
+if [[ "$UPLOAD" == 1 && "$STORE" != 1 ]]; then
+  echo "--upload uploads what --store built: pass both" >&2
   exit 1
 fi
 
@@ -114,6 +129,94 @@ CONFIGURATION="${CONFIGURATION:-Release}"
 DERIVED="target/ios/DerivedData"
 XCODEBUILD=(xcodebuild -quiet -project "$IOS/Bible.xcodeproj" -scheme Bible
   -configuration "$CONFIGURATION" -derivedDataPath "$DERIVED")
+
+if [[ "$STORE" == 1 ]]; then
+  # The build number is the commit count, so an uncommitted change would ship a number pointing at a
+  # commit whose content is not what was built. Untracked files are let through: nothing untracked
+  # can enter the app — the voice is staged from a pinned, checksummed list, and the rest of the
+  # source is the tree itself.
+  if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+    echo "--store needs a clean working tree: commit or stash these first" >&2
+    git status --short --untracked-files=no >&2
+    exit 1
+  fi
+  STORE_ID="${STORE_ID:-au.com.onyxit.lamplens}"
+  STORE_TEAM="${STORE_TEAM:-455NL7N7V3}"
+  ARCHIVE="target/ios/Lamplens.xcarchive"
+  EXPORT_DIR="target/ios/store"
+  EXPORT_PLIST="target/ios/ExportOptions.plist"
+  rm -rf "$ARCHIVE" "$EXPORT_DIR"
+  mkdir -p "$EXPORT_DIR"
+  cat > "$EXPORT_PLIST" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>export</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<key>teamID</key>
+	<string>$STORE_TEAM</string>
+	<key>uploadSymbols</key>
+	<true/>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+</dict>
+</plist>
+PLIST
+  # Deliberately not -quiet: a signing or export failure has to be readable in the log.
+  xcodebuild -project "$IOS/Bible.xcodeproj" -scheme Bible -configuration Release \
+    -derivedDataPath "$DERIVED" -destination "generic/platform=iOS" \
+    -archivePath "$ARCHIVE" \
+    BIBLE_BUNDLE_ID="$STORE_ID" DEVELOPMENT_TEAM="$STORE_TEAM" \
+    -allowProvisioningUpdates archive
+  xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportOptionsPlist "$EXPORT_PLIST" \
+    -exportPath "$EXPORT_DIR" -allowProvisioningUpdates
+
+  IPA="$(find "$EXPORT_DIR" -maxdepth 1 -name '*.ipa' | head -1)"
+  if [[ -z "$IPA" ]]; then
+    echo "no .ipa came out of the export; see $EXPORT_DIR" >&2
+    exit 1
+  fi
+  # The test bundles belong to the test action; one inside the archive means the shipping build
+  # carries code no reader can reach.
+  STRAY="$(find "$ARCHIVE" -name '*.xctest' | head -3)"
+  if [[ -n "$STRAY" ]]; then
+    echo "test bundles inside the archive, refusing to ship it:" >&2
+    echo "$STRAY" >&2
+    exit 1
+  fi
+
+  PLIST="$ARCHIVE/Products/Applications/Bible.app/Info.plist"
+  echo
+  echo "archive:  $ARCHIVE"
+  echo "ipa:      $IPA"
+  echo "bundle:   $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$PLIST")"
+  echo "version:  $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIST") ($(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$PLIST"))"
+  echo "name:     $(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$PLIST")"
+  echo "family:   $(/usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$PLIST" | tr -d ' \n')"
+  echo "export:   ITSAppUsesNonExemptEncryption = $(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$PLIST")"
+  echo "signed:   $(codesign -dv --verbose=2 "$ARCHIVE/Products/Applications/Bible.app" 2>&1 | sed -n 's/^Authority=//p' | paste -sd, -)"
+  echo "profile:  $(/usr/libexec/PlistBuddy -c 'Print :TeamIdentifier:0' "$ARCHIVE/Products/Applications/Bible.app/embedded.mobileprovision" 2>/dev/null || codesign -d --entitlements - "$ARCHIVE/Products/Applications/Bible.app" 2>/dev/null | sed -n 's/.*<key>com.apple.developer.team-identifier<\/key>.*<string>\([^<]*\)<.*/\1/p')"
+
+  if [[ "$UPLOAD" == 1 ]]; then
+    if [[ -z "${ASC_KEY_ID:-}" || -z "${ASC_ISSUER_ID:-}" ]]; then
+      echo "--upload needs an App Store Connect API key: set ASC_KEY_ID and ASC_ISSUER_ID," >&2
+      echo "with the private key at ~/.appstoreconnect/private_keys/AuthKey_\$ASC_KEY_ID.p8" >&2
+      echo "The archive and its .ipa are ready; nothing was uploaded." >&2
+      exit 1
+    fi
+    xcrun altool --upload-app -f "$IPA" -t ios \
+      --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+  else
+    echo
+    echo "Nothing uploaded. Upload when Mark says go: scripts/build-ios.sh --store --upload"
+  fi
+  exit 0
+fi
 if [[ "$DEVICE" == 1 ]]; then
   if grep -qs '^ *DEVELOPMENT_TEAM *= *[A-Z0-9]' "$IOS/Config/Local.xcconfig"; then
     # -allowProvisioningUpdates lets xcodebuild create the development certificate and profile
