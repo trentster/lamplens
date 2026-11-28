@@ -272,7 +272,9 @@ struct TopBar: View {
         .padding(.horizontal, 16)
     }
 
-    /// Read Aloud: one button that starts and stops, and opens its own panel on a long press.
+    /// Read Aloud: one plain tap, no long press. Reading off, it opens the listening bar paused —
+    /// nothing is spoken until Play, and a voice is chosen first if none ever has been. Reading on,
+    /// including the bar standing open but paused, the same tap stops and closes the bar.
     @ViewBuilder
     private var listenTool: some View {
         let phase = store.speaker.phase
