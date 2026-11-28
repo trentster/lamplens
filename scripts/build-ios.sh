@@ -149,7 +149,9 @@ if [[ "$TEST" == 1 ]]; then
   # The same status bar in every run, for the screenshots.
   xcrun simctl status_bar "$UDID" override --time 9:41 --dataNetwork wifi --wifiMode active \
     --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
-  trap 'xcrun simctl status_bar "$UDID" clear' EXIT
+  # Leave no simulator running: a booted one holds gigabytes for hours after the run has finished,
+  # and this machine is shared. Booting again next run costs seconds; that does not.
+  trap 'xcrun simctl status_bar "$UDID" clear; xcrun simctl shutdown "$UDID" 2>/dev/null || true' EXIT
   ONLY=()
   for test in ${TESTS:-}; do
     # A unit test names its bundle ("BibleTests/VerseSkipTests"); a bare name means a UI test, which
