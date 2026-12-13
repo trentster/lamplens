@@ -96,8 +96,7 @@
 				src="/screenshots/hero-read-aloud.webp"
 				alt="Lamplens in sepia, reading John 3 aloud, with a bar in the margin beside the highlighted verse being read"
 				width="min(290px, 68vw)"
-				radius={44}
-				bezel={9}
+				bezel={5}
 				screenRadius={35}
 				shadow="var(--shadow-hero)"
 				intrinsicWidth={560}
@@ -188,7 +187,6 @@
 				src="/screenshots/voices.webp"
 				alt="The four voices in sepia: Freya, Spencer, Harper and Russell, each with how it sounds"
 				width="260px"
-				radius={40}
 				screenRadius={32}
 				intrinsicWidth={500}
 				intrinsicHeight={1083}
@@ -234,7 +232,6 @@
 				src="/screenshots/notes.webp"
 				alt="A verse in sepia, tapped, offering six highlight colours, a note and a bookmark"
 				width="260px"
-				radius={40}
 				screenRadius={32}
 				intrinsicWidth={500}
 				intrinsicHeight={1083}

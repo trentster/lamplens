@@ -35,6 +35,8 @@
 	--paper-ink: #3a2e22;
 	--paper-ink-soft: #6b5a47;
 	--accent: #2f4a8a;
+	/* The phones' own colour: deep graphite, not the near-black used for text. */
+	--frame: #2b2b2e;
 	--gold: #f4cb72;
 	--button: #111111;
 
@@ -62,9 +64,10 @@
 	/* 18.5 px on a desktop, 17 px on a phone, without a media query. */
 	--body: clamp(17px, 0.5vw + 15.1px, 18.5px);
 
-	/* Soft, warm shadows: the frames lift off a near-white page without a hard edge. */
-	--shadow-phone: 0 24px 48px -20px rgba(60, 40, 10, 0.3), 0 6px 16px -8px rgba(60, 40, 10, 0.18);
-	--shadow-hero: 0 30px 60px -20px rgba(60, 40, 10, 0.35), 0 8px 20px -8px rgba(60, 40, 10, 0.2);
+	/* Soft, warm shadows only. The tight second layer (`0 6px 16px -8px`) darkened the bezel's own
+	   edge and read as a heavier frame, so the diffuse layer lifts the phones on its own. */
+	--shadow-phone: 0 24px 48px -20px rgba(60, 40, 10, 0.3);
+	--shadow-hero: 0 30px 60px -20px rgba(60, 40, 10, 0.35);
 	--shadow-card: 0 1px 2px rgba(60, 40, 10, 0.04), 0 8px 24px -12px rgba(60, 40, 10, 0.12);
 }
 

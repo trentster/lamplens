@@ -3,9 +3,9 @@
 		src,
 		alt,
 		width,
-		radius = 38,
-		bezel = 8,
+		bezel = 4,
 		screenRadius = 30,
+		radius = screenRadius + bezel,
 		shadow = 'var(--shadow-phone)',
 		intrinsicWidth,
 		intrinsicHeight,
@@ -43,7 +43,8 @@
 <style>
 	.frame {
 		max-width: 100%;
-		background: var(--ink);
+		/* Graphite rather than the text near-black: a slimmer bezel needs less weight behind it. */
+		background: var(--frame);
 		box-sizing: border-box;
 	}
 
