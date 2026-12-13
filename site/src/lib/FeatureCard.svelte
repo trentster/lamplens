@@ -21,6 +21,7 @@
 		border: 1px solid var(--card-border);
 		border-radius: 22px;
 		padding: 32px 30px 34px;
+		box-shadow: var(--shadow-card);
 	}
 
 	/* The icon sits on the heading's own line, level with the text: no tile behind it. */

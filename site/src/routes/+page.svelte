@@ -319,7 +319,8 @@
 	.hero {
 		max-width: var(--container);
 		margin: 0 auto;
-		padding: clamp(24px, 4vw, 48px) var(--gutter) clamp(40px, 6vw, 72px);
+		/* A short bottom, so the top of "At a glance" peeks into a laptop screen. */
+		padding: clamp(24px, 4vw, 48px) var(--gutter) clamp(16px, 2vw, 24px);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -396,7 +397,8 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
 		justify-items: center;
 		gap: clamp(20px, 3vw, 40px);
-		padding: 40px var(--gutter) 44px;
+		/* The heading's 18 px is the gap; this only adds the page gutter either side. */
+		padding: 18px var(--gutter) 0;
 	}
 
 	figure {
@@ -479,7 +481,9 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
+		/* No gap: the eyebrow's 12 px and the heading's 18 px are the whole of the spacing, rather
+		   than a flex gap added on top of them. */
+		gap: 0;
 	}
 
 	.lead.tight {
@@ -553,7 +557,7 @@
 	}
 
 	.belief-inner {
-		padding: clamp(32px, 6vw, 72px);
+		padding: clamp(24px, 4vw, 48px);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-start;
@@ -565,7 +569,7 @@
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 20px;
+		gap: 0;
 	}
 
 	.belief-quote h2 {
@@ -608,7 +612,12 @@
 		flex-direction: column;
 		align-items: center;
 		text-align: center;
-		gap: 20px;
+		/* 18 px between the heading, the line and the badge. */
+		gap: 18px;
+	}
+
+	.closing h2 {
+		margin-bottom: 0;
 	}
 
 	.closing h2 {

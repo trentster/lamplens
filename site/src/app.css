@@ -24,9 +24,9 @@
 
 :root {
 	/* Warm paper, so the page and the app's sepia screens are the same family. */
-	--ground: #faf6ee;
-	--card: #fffdf8;
-	--card-border: #eee5d3;
+	--ground: #fdfcf9;
+	--card: #ffffff;
+	--card-border: #efe9dd;
 	--paper: #f6eedc;
 	--ink: #1f1b16;
 	--ink-soft: #4a4239;
@@ -46,8 +46,9 @@
 	--container: 1080px;
 	--gutter: 24px;
 
-	/* One rhythm between sections: 104 px on a desktop, 64 px on a phone. */
-	--section: clamp(64px, 8vw, 104px);
+	/* One rhythm between sections: 56 px top and bottom on a desktop, 40 px on a phone, so two
+	   sections sit about 112 px / 80 px apart. */
+	--section: clamp(40px, 5.5vw, 56px);
 	/* Heading to its own text, and eyebrow to heading. */
 	--below-heading: 18px;
 	--below-eyebrow: 12px;
@@ -61,8 +62,10 @@
 	/* 18.5 px on a desktop, 17 px on a phone, without a media query. */
 	--body: clamp(17px, 0.5vw + 15.1px, 18.5px);
 
-	--shadow-phone: 0 28px 44px -26px rgba(58, 46, 34, 0.45);
-	--shadow-hero: 0 32px 56px -28px rgba(58, 46, 34, 0.45);
+	/* Soft, warm shadows: the frames lift off a near-white page without a hard edge. */
+	--shadow-phone: 0 24px 48px -20px rgba(60, 40, 10, 0.3), 0 6px 16px -8px rgba(60, 40, 10, 0.18);
+	--shadow-hero: 0 30px 60px -20px rgba(60, 40, 10, 0.35), 0 8px 20px -8px rgba(60, 40, 10, 0.2);
+	--shadow-card: 0 1px 2px rgba(60, 40, 10, 0.04), 0 8px 24px -12px rgba(60, 40, 10, 0.12);
 }
 
 *,
