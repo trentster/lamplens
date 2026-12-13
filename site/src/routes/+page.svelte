@@ -239,7 +239,7 @@
 		</div>
 	</section>
 
-	<section aria-labelledby="share-title" class="pair single">
+	<section aria-labelledby="share-title" class="pair">
 		<div class="copy">
 			<p class="eyebrow">Sharing</p>
 			<h2 id="share-title">Share a verse</h2>
@@ -248,8 +248,15 @@
 				reference included.
 			</p>
 		</div>
-		<!-- TODO(Mark): the Messages screenshot goes here, as <DeviceFrame src="/screenshots/share.jpg"
-		     alt="…" />, once the share sheet is on his phone. Until then the section is words only. -->
+		<div class="side art">
+			<img
+				src="/illustrations/share-1.0.svg"
+				alt="A text conversation: a note to a friend, then a shared verse, 'A friend loves at all times; and a brother is born for adversity. — Proverbs 17:17 (WEB)', and the friend's grateful reply."
+				width="800"
+				height="500"
+				loading="lazy"
+			/>
+		</div>
 	</section>
 
 	<section aria-labelledby="why-title" class="why">
@@ -452,16 +459,6 @@
 	/* Stacked on a phone in the same order every time: words, then the picture. */
 	.pair .side {
 		order: 2;
-	}
-
-	/* No picture yet: one column, the same measure and rhythm as every other section. Drop "single"
-	   from the section's class when the Messages screenshot arrives and it is a pair again. */
-	.pair.single {
-		display: block;
-	}
-
-	.pair.single .copy {
-		max-width: var(--container);
 	}
 
 	/* The one media query on the site: the design asks for a 1fr / 1.15fr split with the text level
