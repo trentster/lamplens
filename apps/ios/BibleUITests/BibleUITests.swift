@@ -793,12 +793,30 @@ final class BibleUITests: XCTestCase {
 
         let proverbsWEB = line("web prov 17:17 =>")
         XCTAssertTrue(
-            proverbsWEB.contains("A friend loves at all times"),
-            "WEB Proverbs 17:17 shared the wrong words: \(proverbsWEB)")
+            proverbsWEB.contains("text[A friend loves at all times; and a brother is born for adversity.]"),
+            "WEB Proverbs 17:17 shared with its poetry lines run together: \(proverbsWEB)")
         XCTAssertTrue(proverbsWEB.contains("abbrev[WEB]"), proverbsWEB)
         let genesisWEB = line("web gen 1:1 =>")
         XCTAssertTrue(genesisWEB.contains("In the beginning"), genesisWEB)
         XCTAssertTrue(genesisWEB.contains("abbrev[WEB]"), genesisWEB)
+
+        // A Psalm, both translations: two verses, one line each, the poetry inside each one spaced.
+        for translation in ["kjv", "web"] {
+            let psalm = line("\(translation) ps 23:1-2 =>")
+            XCTAssertTrue(psalm.contains("shepherd"), "Psalm 23 shared without its words: \(psalm)")
+            XCTAssertTrue(psalm.contains("lines[2]"), "Psalm 23 is two verses: \(psalm)")
+            XCTAssertTrue(psalm.contains("⏎"), "the two verses are separated: \(psalm)")
+        }
+        XCTAssertTrue(
+            line("kjv ps 23:1-2 =>").contains("The LORD is my shepherd"),
+            "KJV Psalm 23: \(line("kjv ps 23:1-2 =>"))")
+
+        // Whatever the passage, no word may be glued to the punctuation before it.
+        for reportLine in lines.components(separatedBy: "\n") where reportLine.contains("text[") {
+            XCTAssertNil(
+                reportLine.range(of: "[;,.!?][A-Za-z]", options: .regularExpression),
+                "punctuation glued to the next word: \(reportLine)")
+        }
 
         // And once through the verse menu itself, on the chapter the app opens at.
         app.launchArguments = ["--uitest"]

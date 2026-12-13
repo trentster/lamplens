@@ -458,13 +458,21 @@ final class Store {
             Case(text: "jn 3:16", book: "John", chapter: 3, verses: [16], translation: "kjv"),
             Case(text: "prov 17:17", book: "Proverbs", chapter: 17, verses: [17], translation: "web"),
             Case(text: "gen 1:1", book: "Genesis", chapter: 1, verses: [1], translation: "web"),
+            // Poetry: the Psalm with the most line breaks in the canon, both translations.
+            Case(text: "ps 23:1-2", book: "ps", chapter: 23, verses: [1, 2], translation: "kjv"),
+            Case(text: "ps 23:1-2", book: "ps", chapter: 23, verses: [1, 2], translation: "web"),
         ]
         let savedTranslation = settings.translation
         let savedSelection = selection
         var lines: [String] = []
         for one in cases {
             settings.translation = one.translation
-            guard let book = bookList.first(where: { $0.name == one.book }),
+            // By name or by the core's own abbreviation: the Psalms are "Psalms" to the core and
+            // "Psalm" on the page, so those cases name the book "ps" and match on the abbreviation.
+            let wanted = one.book.lowercased()
+            guard let book = bookList.first(where: {
+                $0.name.lowercased() == wanted || $0.abbrev.lowercased() == wanted
+            }),
                   let index = chapterIndex(book: book.index, chapter: one.chapter)
             else {
                 lines.append("\(one.translation) \(one.text) => NO-BOOK")
@@ -592,7 +600,10 @@ final class Store {
         let content = bible.chapter(
             translation: translation, index: UInt16(clamping: index), options: contentOptions)
         let runs = content.blocks.flatMap { block in
-            block.runs.map { VerseText.Run(verse: $0.verse, text: $0.text, isNumber: $0.number) }
+            block.runs.map {
+                VerseText.Run(
+                    verse: $0.verse, text: $0.text, isNumber: $0.number, joinsPrevious: $0.smallCaps)
+            }
         }
         guard let text = VerseText.assemble(runs, verses: refs.map(\.verse)) else { return nil }
         let abbrev = translations.first { $0.id == translation }?.abbrev ?? translation.uppercased()
