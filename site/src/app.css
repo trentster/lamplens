@@ -154,9 +154,9 @@ h3 {
 
 /* The small label above a section heading: uppercase, letter-spaced, in the accent. */
 .eyebrow {
-	font-size: 13px;
+	font-size: 14px;
 	font-weight: 650;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--accent);
 	margin-bottom: var(--below-eyebrow);
