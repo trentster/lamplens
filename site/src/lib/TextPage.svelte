@@ -6,12 +6,14 @@
 		lead,
 		contactLabel,
 		lastUpdated,
+		image,
 		sections
 	}: {
 		title: string;
 		lead: string;
 		contactLabel: string;
 		lastUpdated: string;
+		image?: { src: string; alt: string };
 		sections: Snippet;
 	} = $props();
 </script>
@@ -20,6 +22,10 @@
 	<article>
 		<h1>{title}</h1>
 		<p class="lead">{lead}</p>
+		{#if image}
+			<!-- The rounding is in the artwork itself (rx 28 in the SVG). -->
+			<img class="art" src={image.src} alt={image.alt} width="800" height="500" />
+		{/if}
 		<div class="sections">
 			{@render sections()}
 		</div>
@@ -56,6 +62,12 @@
 		font-size: var(--lead);
 		line-height: 1.55;
 		color: var(--ink-soft);
+	}
+
+	.art {
+		width: 100%;
+		max-width: 100%;
+		height: auto;
 	}
 
 	.sections {

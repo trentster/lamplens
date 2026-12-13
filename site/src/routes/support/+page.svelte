@@ -14,11 +14,15 @@
 	title="Support"
 	lead="Questions or problems? Email us, or use Send feedback in the app: it writes the email for you, with your device and app version already filled in."
 	contactLabel="Email support"
-	lastUpdated="Last updated 11 November 2026."
+	lastUpdated="Last updated 13 December 2026."
+	image={{
+		src: '/illustrations/sleep-1.0.svg',
+		alt: 'Someone asleep in bed at night as Lamplens reads aloud from the phone on the nightstand.'
+	}}
 >
 	{#snippet sections()}
 		<h2>Back up or move your notes</h2>
-		<p>In Settings, under Data, choose Export as Markdown or Export as JSON. Your iCloud or computer backups also include them.</p>
+		<p>In Settings, under Your notes, choose Export as text (Markdown) or Export for other apps (JSON). Your iCloud or computer backups also include them.</p>
 
 		<h2>Make the text bigger or smaller</h2>
 		<p>In Settings, under Reading, use Text size. The app also follows your device’s text size.</p>

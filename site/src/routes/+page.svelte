@@ -19,11 +19,6 @@
 			title: 'Lightning fast',
 			body:
 				'Opens straight to your page and searches the whole Bible as fast as you can type. Every word is stored on your phone, so there is never anything to load.'
-		},
-		{
-			title: 'Works anywhere',
-			body:
-				'Deep in a forest, out at sea, on a long flight or at a campsite with no signal. Every translation, voice and dictionary is already on your phone.'
 		}
 	];
 
@@ -53,7 +48,27 @@
 	<title>Lamplens</title>
 	<meta
 		name="description"
-		content="A natural voice that reads aloud, seven translations, and the Hebrew and Greek behind every word. Lightning fast and all on your phone, with no account and no signal needed."
+		content="A natural voice that reads aloud, seven translations, and the Hebrew and Greek behind every word. All on your phone: no signal, no account, no cost."
+	/>
+	<meta property="og:title" content="Lamplens" />
+	<meta
+		property="og:description"
+		content="A natural voice that reads aloud, seven translations, and the Hebrew and Greek behind every word. All on your phone: no signal, no account, no cost."
+	/>
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://lamplens.app/" />
+	<meta property="og:image" content="https://lamplens.app/og.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="A woman explores a tropical island beach, a yacht anchored in the cove, listening to Lamplens from her backpack."
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://lamplens.app/og.png" />
+	<meta
+		name="twitter:image:alt"
+		content="A woman explores a tropical island beach, a yacht anchored in the cove, listening to Lamplens from her backpack."
 	/>
 </svelte:head>
 
@@ -63,13 +78,12 @@
 			<h1>Let the Bible speak to you.</h1>
 			<p class="lead">
 				A natural voice that reads aloud, seven translations, and the Hebrew and Greek behind every
-				word. Lightning fast and all on your phone, with no account and no signal needed.
+				word. All on your phone: no signal, no account, no cost.
 			</p>
 			<div class="buy">
 				<AppStoreButton />
 				<span class="free"><strong>Free forever</strong> · iPhone</span>
 			</div>
-			<p class="note">[Apple’s official App Store badge replaces this button]</p>
 		</div>
 		<div class="hero-shot">
 			<DeviceFrame
@@ -99,6 +113,44 @@
 		</div>
 	</section>
 
+	<section aria-labelledby="go-title" class="pair">
+		<div class="copy">
+			<h2 id="go-title">Your Bible goes where you go</h2>
+			<p class="lead tight">
+				Every translation, voice and dictionary lives on your phone. Leave the city and the signal
+				behind, and Lamplens keeps reading.
+			</p>
+		</div>
+		<div class="side art">
+			<img
+				src="/illustrations/nature-1.0.svg"
+				alt="A hiker walks a trail away from a distant city, listening to Lamplens through an earbud while the phone plays from his backpack."
+				width="800"
+				height="500"
+				loading="lazy"
+			/>
+		</div>
+	</section>
+
+	<section aria-labelledby="sleep-title" class="pair reversed">
+		<div class="copy">
+			<h2 id="sleep-title">Fall asleep to Scripture</h2>
+			<p class="lead tight">
+				Set a timer and put your phone down. Lamplens reads on, chapter after chapter, then fades out
+				gently when the time is up. The lock screen shows the time left, with no need to unlock.
+			</p>
+		</div>
+		<div class="side art">
+			<img
+				src="/illustrations/sleep-2.0.svg"
+				alt="Someone asleep in bed at night as Lamplens reads aloud from the nightstand, dreaming of three crosses on a hill."
+				width="800"
+				height="500"
+				loading="lazy"
+			/>
+		</div>
+	</section>
+
 	<section aria-labelledby="voices-title" class="pair">
 		<div class="copy">
 			<h2 id="voices-title">Four voices. Choose the one you like.</h2>
@@ -107,7 +159,6 @@
 				reads right on your phone, so it works with no signal. Change it whenever you like.
 			</p>
 			<div class="points">
-				<p><strong>Fall asleep to it</strong>Set the sleep timer and it reads on into the next chapter, then fades out gently when the time is up.</p>
 				<p><strong>Keep your place</strong>A thin bar in the margin marks the verse being read.</p>
 				<p><strong>From the lock screen</strong>Play, pause, or skip back and ahead a verse at a time from the lock screen or your headphones.</p>
 			</div>
@@ -119,6 +170,25 @@
 				width="260px"
 				radius={40}
 				screenRadius={32}
+			/>
+		</div>
+	</section>
+
+	<section aria-labelledby="private-title" class="pair reversed">
+		<div class="copy">
+			<h2 id="private-title">No signal. No account. No one watching.</h2>
+			<p class="lead tight">
+				Lamplens never connects to the internet, not even once. Your highlights, notes and bookmarks
+				stay on your phone, and they’re yours for good.
+			</p>
+		</div>
+		<div class="side art">
+			<img
+				src="/illustrations/nature-2.0.svg"
+				alt="A woman explores a tropical island beach, a yacht anchored in the cove, listening to Lamplens from her backpack."
+				width="800"
+				height="500"
+				loading="lazy"
 			/>
 		</div>
 	</section>
@@ -146,6 +216,18 @@
 		</div>
 	</section>
 
+	<section aria-labelledby="share-title" class="pair">
+		<div class="copy">
+			<h2 id="share-title">Share what speaks to you</h2>
+			<p class="lead tight">
+				When a verse lands, send it to someone who needs it. It arrives as a clean text, with the
+				reference included.
+			</p>
+		</div>
+		<!-- TODO(Mark): the Messages screenshot goes here, as <DeviceFrame src="/screenshots/share.jpg"
+		     alt="…" />, once the share sheet is on his phone. Until then the section is words only. -->
+	</section>
+
 	<section aria-labelledby="why-title" class="why">
 		<h2 id="why-title">Made for unhurried reading</h2>
 		<div class="grid">
@@ -167,21 +249,7 @@
 				{/snippet}
 				{cards[2].body}
 			</FeatureCard>
-			<FeatureCard title={cards[3].title}>
-				{#snippet icon()}
-					<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A2E22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 L6 11 L9 11 L4.5 17 L19.5 17 L15 11 L18 11 Z" /><path d="M12 17 L12 21" /></svg>
-				{/snippet}
-				{cards[3].body}
-			</FeatureCard>
 		</div>
-	</section>
-
-	<section aria-labelledby="private-title" class="private">
-		<h2 id="private-title">Nothing leaves your phone.</h2>
-		<p class="lead">
-			Lamplens never connects to the internet, not even once. There’s nothing to sign in to, nothing
-			to opt out of, and no one watching what you read.
-		</p>
 	</section>
 
 	<section aria-labelledby="belief-title" class="belief">
@@ -198,7 +266,8 @@
 					We believe Scripture belongs to everyone. It shouldn’t sit behind licences, paywalls,
 					sign-ins or usage rules. So Lamplens carries only translations that are free for anyone to
 					read, copy and share, and it needs no servers, no subscriptions and no one’s permission.
-					Nothing stands between you and the Word, and nothing ever will.
+					Nothing stands between you and the Word, and nothing ever will. Every translation is in the
+					public domain: free to read, copy and share, with no one’s permission needed.
 				</p>
 			</div>
 		</PaperPanel>
@@ -265,11 +334,6 @@
 	.free strong {
 		font-weight: 700;
 		color: var(--ink);
-	}
-
-	.note {
-		font-size: 15px;
-		color: var(--ink-faint);
 	}
 
 	.hero-shot {
@@ -401,8 +465,22 @@
 
 	.side {
 		flex: 1 1 260px;
+		min-width: 0;
 		display: flex;
 		justify-content: center;
+	}
+
+	/* The illustrations are 800 x 500, so they need a wider column than a 260 px phone: full content
+	   width on a phone, capped beside the text on a desktop. Their corners are rounded in the artwork
+	   itself (rx 28 in the SVG), so no clip is added here. */
+	.side.art {
+		flex: 1 1 400px;
+	}
+
+	.side.art img {
+		width: 100%;
+		max-width: 520px;
+		height: auto;
 	}
 
 	.why {
@@ -417,34 +495,8 @@
 
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 		gap: 20px;
-	}
-
-	.private {
-		max-width: var(--container);
-		margin: 0 auto;
-		padding: var(--section) var(--gutter);
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		gap: 20px 56px;
-	}
-
-	.private h2 {
-		flex: 1 1 320px;
-		min-width: 0;
-		font-weight: 500;
-		font-size: var(--h2);
-		line-height: 1.2;
-		letter-spacing: -0.015em;
-		text-wrap: balance;
-	}
-
-	.private .lead {
-		flex: 1 1 320px;
-		min-width: 0;
-		max-width: none;
 	}
 
 	.belief {

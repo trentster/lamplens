@@ -1,45 +1,22 @@
-<!-- A placeholder for Apple's official badge, exactly as the design draws it: same size, same words,
-     and the note under the hero says so. -->
-<a class="badge" href="#download" aria-label="Download on the App Store (official badge goes here)">
-	<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-		<rect x="3" y="3" width="18" height="18" rx="5" />
-		<path d="M9 15 L12 8 L15 15" />
-		<path d="M10 13 L14 13" />
-	</svg>
-	<span class="words"><span class="small">Download on the</span><span class="big">App Store</span></span>
+<!-- Apple's own "Download on the App Store" badge, English, black, downloaded once from
+     developer.apple.com and self-hosted here. Unaltered: no recolouring, no cropping, no effects.
+     Apple's rules ask for at least 40 px of height and clear space around it, which the padding
+     below provides. -->
+<a class="badge" href="https://apps.apple.com/app/id6840463669">
+	<img src="/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" />
 </a>
 
 <style>
 	.badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 10px;
-		background: var(--button);
-		color: #ffffff;
-		text-decoration: none;
-		border-radius: 12px;
-		padding: 12px 22px;
-		min-height: 48px;
-		font-family: var(--sans);
+		display: inline-block;
+		/* The clear space Apple's badge rules ask for. */
+		padding: 6px;
+		line-height: 0;
 	}
 
-	.badge:hover {
-		color: #ffffff;
-	}
-
-	.words {
-		display: flex;
-		flex-direction: column;
-		line-height: 1.15;
-		text-align: left;
-	}
-
-	.small {
-		font-size: 12px;
-	}
-
-	.big {
-		font-size: 19px;
-		font-weight: 600;
+	.badge img {
+		display: block;
+		width: auto;
+		height: 40px;
 	}
 </style>

@@ -7,7 +7,7 @@
 		<Logo />
 		<span>Lamplens</span>
 	</a>
-	<a class="get" href="/#download">Get the app</a>
+	<a class="get" href="https://apps.apple.com/app/id6840463669">Get the app</a>
 </header>
 
 <style>
