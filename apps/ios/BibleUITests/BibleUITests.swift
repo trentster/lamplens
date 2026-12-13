@@ -597,7 +597,8 @@ final class BibleUITests: XCTestCase {
         XCTAssertTrue(about.waitForExistence(timeout: 5), "Settings offers no way into About")
         about.tap()
         XCTAssertTrue(
-            app.navigationBars["About"].waitForExistence(timeout: 5), "About did not open"
+            app.navigationBars["About and licences"].waitForExistence(timeout: 5),
+            "About did not open"
         )
         XCTAssertTrue(
             app.staticTexts["STEPBible"].waitForExistence(timeout: 5),
@@ -690,6 +691,13 @@ final class BibleUITests: XCTestCase {
         let link = app.buttons["Romans 5:8"].firstMatch
         XCTAssertTrue(link.waitForExistence(timeout: 5), "John 3:16 does not offer Romans 5:8")
         link.tap()
+        // A tap shows the verse where it is; only "Go to verse" leaves the sheet, so a stray tap
+        // cannot cost the reader their place.
+        XCTAssertTrue(
+            app.buttons["goToVerse"].waitForExistence(timeout: 5),
+            "tapping a related verse offered no way to go there"
+        )
+        app.buttons["goToVerse"].tap()
         expectChapter("Romans 5")
         XCTAssertTrue(verse("Romans 5:8").waitForExistence(timeout: 5))
     }

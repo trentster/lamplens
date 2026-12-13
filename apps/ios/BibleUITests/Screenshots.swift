@@ -399,7 +399,7 @@ final class UXReview: XCTestCase {
 
         // 12. Settings, its Read aloud page, and About.
         launch(["--open", "settings"])
-        capture("12-settings-main", "Settings in the Mac's order: Reading, Read aloud, Appearance, Translations, Data, About") {
+        capture("12-settings-main", "Settings in the Mac's order: Reading, Search, Read aloud, Appearance, Translations, Your notes, Lamplens") {
             self.navigationBarTitled("Settings") && self.app.descendants(matching: .any)["Text size"].exists
         }
         // The sheet opens at the medium detent, which cuts the form off below Reading: the grabber
@@ -413,7 +413,9 @@ final class UXReview: XCTestCase {
         self.app.swipeUp()
         self.scrollAndTap("About and licences")
         capture("12-settings-about", "About: the version, the sources and their licences") {
-            self.navigationBarTitled("About")
+            // The screen is titled to match the row that opens it ("About and licences"), so the
+            // proof looks for that rather than the shorter name it used to carry.
+            self.navigationBarTitled("About and licences")
         }
 
         // 13. Study, with sample data, then with none.

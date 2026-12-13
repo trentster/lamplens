@@ -4,9 +4,10 @@ import SwiftUI
 ///
 /// Shared by the Read Aloud panel and Settings → Read aloud, so the two cannot drift apart.
 struct VoiceList: View {
-    let theme: Theme
-
     @Environment(Store.self) private var store
+    @Environment(\.colorScheme) private var scheme
+
+    private var theme: Theme { Theme.named(store.settings.appearance.resolved(scheme)) }
 
     private var speaker: Speaker { store.speaker }
 
@@ -56,9 +57,9 @@ struct VoiceList: View {
                 }
             }
         } header: {
-            Text("Voice")
+            Text("Voices")
         } footer: {
-            Text("Tap a play button to hear a verse in that voice.")
+            Text("Tap play to hear each voice.")
         }
         .listRowBackground(Color(theme.fillStrong))
     }

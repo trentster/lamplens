@@ -58,6 +58,9 @@ struct RootView: View {
                             .solidCard(in: Capsule(), theme: theme)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
+                    if store.cameFrom != nil {
+                        BackPill(theme: theme)
+                    }
                     if store.selection != nil {
                         SelectionBar(theme: theme)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -86,6 +89,7 @@ struct RootView: View {
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .animation(.smooth(duration: 0.28), value: store.barsHidden)
         .animation(.smooth(duration: 0.28), value: store.selection != nil)
+        .animation(.smooth(duration: 0.28), value: store.cameFrom)
         .animation(.smooth(duration: 0.28), value: store.toast)
         .statusBarHidden(store.barsHidden)
         .preferredColorScheme(preferredScheme)
@@ -96,7 +100,7 @@ struct RootView: View {
                 switch sheet {
                 case .books: BookPicker(theme: theme)
                 case .search: SearchView(theme: theme)
-                case .settings: SettingsView(theme: theme)
+                case .settings: SettingsView()
                 case .study: StudyView(theme: theme)
                 case .related: RelatedSheet(ref: verseAnchor, theme: theme)
                 case .words: WordsSheet(ref: verseAnchor, theme: theme)

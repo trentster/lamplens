@@ -67,6 +67,9 @@ struct Position: Equatable {
     var verse: Int
 }
 
+/// Where a jump came from. The three lists earn a way back; the picker does not.
+enum JumpOrigin { case reader, related, search, study }
+
 /// A request for the reader to move.
 struct JumpRequest: Equatable {
     let id = UUID()
@@ -111,8 +114,24 @@ final class Store {
         }
     }
 
+    /// Puts the Reading settings back to a fresh reader's. Every other setting stays as it is, and
+    /// the whole struct is written at once so it saves once.
+    func resetReadingSettings() {
+        let fresh = ReaderSettings()
+        var next = settings
+        next.textSize = fresh.textSize
+        next.lineSpacing = fresh.lineSpacing
+        next.redLetters = fresh.redLetters
+        next.verseNumbers = fresh.verseNumbers
+        next.versePerLine = fresh.versePerLine
+        next.headings = fresh.headings
+        settings = next
+    }
+
     /// Where the reader is; the reader view reports it as you scroll.
     private(set) var position: Position
+    /// Where a jump started from, so the reader can go back. One level only.
+    private(set) var cameFrom: Position?
     private(set) var jump: JumpRequest?
     var selection: VerseSelection?
     /// Bumped whenever highlights, notes or bookmarks change.
@@ -356,13 +375,20 @@ final class Store {
 
     // MARK: Moving
 
-    func go(to chapter: Int, verse: Int = 1, flash: Bool = false, animated: Bool = false) {
+    func go(
+        to chapter: Int, verse: Int = 1, flash: Bool = false, animated: Bool = false,
+        origin: JumpOrigin = .reader
+    ) {
         // The Mac stops a reading only when the page leaves the chapter being read (Listen::leaving).
         // A jump inside it — a search hit, a reference, a related verse — leaves the reading going.
         if speaker.chapter != chapter { stopReading() }
         selection = nil
         showBars()
-        position = Position(chapter: chapter, verse: verse)
+        let landing = Position(chapter: chapter, verse: verse)
+        // The way back is for the three lists that take you somewhere else: a related verse, a search
+        // hit, a mark. Turning to a chapter in the picker is somewhere the reader chose to be.
+        if origin != .reader, landing != position { cameFrom = position }
+        position = landing
         jump = JumpRequest(chapter: chapter, verse: verse, animated: animated, flash: flash)
         scheduleSave()
     }
@@ -375,7 +401,32 @@ final class Store {
         let next = Position(chapter: chapter, verse: verse)
         guard next != position else { return }
         position = next
+        // Reading on in the new place is not a jump: the place left behind is where the reader was
+        // going anyway, so the pill goes.
+        cameFrom = nil
         scheduleSave()
+    }
+
+    /// Back to where the last jump started. One level only, and nothing is left to come back to.
+    func returnToCameFrom() {
+        guard let back = cameFrom else { return }
+        cameFrom = nil
+        go(to: back.chapter, verse: back.verse)
+        cameFrom = nil
+    }
+
+    /// The words of one verse, for showing a related verse where it is found rather than only
+    /// offering to go there.
+    func verseWords(chapter index: Int, verse: Int) -> String {
+        let content = bible.chapter(
+            translation: settings.translation, index: UInt16(clamping: index), options: contentOptions)
+        var words = ""
+        for block in content.blocks {
+            for run in block.runs where !run.number && Int(run.verse) == verse {
+                words += run.text
+            }
+        }
+        return words.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     // MARK: Selection
@@ -470,8 +521,34 @@ final class Store {
         (try? bible.copyText(translation: settings.translation, verses: selectedRefs)) ?? ""
     }
 
+    /// The selection as the Share sheet wants it: the verses' own words, the reference and the
+    /// translation. Built from the chapter itself, so the words are the page's and not a reparse of
+    /// the Copy string.
+    func sharedVerse() -> SharedVerse? {
+        let refs = selectedRefs
+        guard let first = refs.first else { return nil }
+        let translation = settings.translation
+        let content = bible.chapter(
+            translation: translation, index: UInt16(clamping: first.chapter), options: contentOptions)
+        var words: [UInt8: String] = [:]
+        for block in content.blocks {
+            for run in block.runs where !run.number {
+                words[run.verse, default: ""] += run.text
+            }
+        }
+        let lines = refs.compactMap { ref -> String? in
+            let line = words[ref.verse]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            return line.isEmpty ? nil : line
+        }
+        guard !lines.isEmpty else { return nil }
+        let abbrev = translations.first { $0.id == translation }?.abbrev ?? translation.uppercased()
+        return SharedVerse(
+            text: lines.joined(separator: "\n"), reference: selectionLabel, abbrev: abbrev,
+            icon: UIImage(named: "AppIcon") ?? UIImage(named: "NowPlayingArtwork"))
+    }
+
     func copySelection() {
-        UIPasteboard.general.string = selectionText
+        UIPasteboard.general.string = sharedVerse()?.marked ?? selectionText
         show("Copied \(selectionLabel)")
         selection = nil
     }

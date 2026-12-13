@@ -6,9 +6,11 @@ import SwiftUI
 /// credit that differs between the two platforms is a licence problem, not a copy problem. Three of
 /// these works are CC BY: the attribution is the licence.
 struct AboutView: View {
-    let theme: Theme
-
+    @Environment(Store.self) private var store
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.dismiss) private var dismiss
+
+    private var theme: Theme { Theme.named(store.settings.appearance.resolved(scheme)) }
 
     // Named `rows`, not `credits`: inside this view `credits` would resolve to the property
     // rather than to the generated function of the same name.
@@ -20,11 +22,9 @@ struct AboutView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Lamplens")
                         .font(.title3.weight(.semibold))
-                    Text("Read, search and listen, entirely offline.")
+                    Text("Read, search and listen, fully offline.")
                         .font(.subheadline)
-                    Text("Lamplens never connects to the internet.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 4)
                 LabeledContent("Version", value: SettingsView.version)
@@ -67,7 +67,7 @@ struct AboutView: View {
             }
             .listRowBackground(Color(theme.fillStrong))
         }
-        .navigationTitle("About")
+        .navigationTitle("About and licences")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {

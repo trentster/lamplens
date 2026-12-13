@@ -4,6 +4,14 @@ import SwiftUI
 struct SelectionBar: View {
     @Environment(Store.self) private var store
     let theme: Theme
+    /// The Share sheet, open on the selection it was opened for.
+    @State private var sharing: VerseShare? = nil
+
+    /// The selection wrapped so the sheet has an identity to present on.
+    private struct VerseShare: Identifiable {
+        let id = UUID()
+        let verse: SharedVerse
+    }
 
     var body: some View {
         let marks = store.selectionMarks
@@ -76,8 +84,8 @@ struct SelectionBar: View {
                 }
                 .accessibilityLabel(bookmarked ? "Remove bookmark" : "Bookmark")
                 action("Copy", "doc.on.doc") { store.copySelection() }
-                ShareLink(item: store.selectionText, subject: Text(store.selectionLabel)) {
-                    label("Share", "square.and.arrow.up")
+                action("Share", "square.and.arrow.up") {
+                    if let verse = store.sharedVerse() { sharing = VerseShare(verse: verse) }
                 }
                 // The two rows below only appear when there is something behind them, so the bar
                 // stays four wide for a verse the tradition links nowhere and we have no Hebrew for.
@@ -92,6 +100,9 @@ struct SelectionBar: View {
         .padding(16)
         .frame(maxWidth: 520)
         .solidCard(in: RoundedRectangle(cornerRadius: 28, style: .continuous), theme: theme)
+        .sheet(item: $sharing) { share in
+            VerseShareSheet(verse: share.verse)
+        }
     }
 
     private func action(_ title: String, _ symbol: String, _ run: @escaping () -> Void) -> some View {
