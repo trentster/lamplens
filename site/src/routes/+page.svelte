@@ -242,7 +242,7 @@
 		</div>
 	</section>
 
-	<section aria-labelledby="share-title" class="pair">
+	<section aria-labelledby="share-title" class="pair single">
 		<div class="copy">
 			<p class="eyebrow">Sharing</p>
 			<h2 id="share-title">Share what speaks to you</h2>
@@ -445,6 +445,16 @@
 	/* Stacked on a phone in the same order every time: words, then the picture. */
 	.pair .side {
 		order: 2;
+	}
+
+	/* No picture yet: one column, the same measure and rhythm as every other section. Drop "single"
+	   from the section's class when the Messages screenshot arrives and it is a pair again. */
+	.pair.single {
+		display: block;
+	}
+
+	.pair.single .copy {
+		max-width: var(--container);
 	}
 
 	/* The one media query on the site: the design asks for a 1fr / 1.15fr split with the text level
