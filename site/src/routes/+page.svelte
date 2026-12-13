@@ -81,7 +81,7 @@
 <main id="top">
 	<section class="hero">
 		<div class="hero-copy">
-			<h1>Let the Bible speak to you.</h1>
+			<h1>Let the Bible speak to you</h1>
 			<p class="lead">
 				A natural voice that reads aloud, seven translations, and the Hebrew and Greek behind every
 				word. All on your phone: no signal, no account, no cost.
@@ -173,7 +173,7 @@
 	<section aria-labelledby="voices-title" class="pair">
 		<div class="copy">
 			<p class="eyebrow">Read aloud</p>
-			<h2 id="voices-title">Four voices. Choose the one you like.</h2>
+			<h2 id="voices-title">Four natural voices</h2>
 			<p class="lead tight">
 				Freya and Spencer are British, Harper and Russell are American. Every voice is built in and
 				reads right on your phone, so it works with no signal. Change it whenever you like.
@@ -199,7 +199,7 @@
 	<section aria-labelledby="private-title" class="pair reversed">
 		<div class="copy">
 			<p class="eyebrow">Private</p>
-			<h2 id="private-title">No signal. No account. No one watching.</h2>
+			<h2 id="private-title">Nothing leaves your phone</h2>
 			<p class="lead tight">
 				Lamplens never connects to the internet, not even once. Your highlights, notes and bookmarks
 				stay on your phone, and they’re yours for good.
@@ -218,8 +218,8 @@
 
 	<section aria-labelledby="notes-title" class="pair reversed">
 		<div class="copy">
-			<p class="eyebrow">Highlights and notes</p>
-			<h2 id="notes-title">Mark what matters to you.</h2>
+			<p class="eyebrow">Your study</p>
+			<h2 id="notes-title">Highlight, note and bookmark</h2>
 			<p class="lead tight">
 				Tap a verse to highlight it in one of six colours, write a note on it, or save it as a
 				bookmark.
@@ -245,7 +245,7 @@
 	<section aria-labelledby="share-title" class="pair single">
 		<div class="copy">
 			<p class="eyebrow">Sharing</p>
-			<h2 id="share-title">Share what speaks to you</h2>
+			<h2 id="share-title">Share a verse</h2>
 			<p class="lead tight">
 				When a verse lands, send it to someone who needs it. It arrives as a clean text, with the
 				reference included.
