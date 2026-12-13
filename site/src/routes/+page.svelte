@@ -250,7 +250,7 @@
 		</div>
 		<div class="side art">
 			<img
-				src="/illustrations/share-1.1.svg"
+				src="/illustrations/share-1.2.svg"
 				alt="A text conversation: a note to a friend, then a shared verse, 'A friend loves at all times; and a brother is born for adversity. — Proverbs 17:17 (WEB)', and the friend's grateful reply."
 				width="800"
 				height="500"
