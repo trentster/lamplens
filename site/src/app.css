@@ -1,16 +1,18 @@
 /* Lamplens, from the design handover v1.0. One ground, one family, no media queries. */
 
-/* Literata, subset to Latin (OFL, static/fonts/OFL.txt). The subset is a single instance declared
-   across 300-500, so the 700 weights in the design are the browser's own bold of it. No external
-   font is requested. */
+/* Figtree, the variable weight file, Latin subset (SIL OFL, static/fonts/OFL.txt). Self-hosted:
+   the page makes no external font request. One file covers 300-900, so every weight below is the
+   real thing rather than a synthesised bold. */
 @font-face {
-	font-family: Literata;
+	font-family: Figtree;
 	font-style: normal;
-	font-weight: 400 700;
+	font-weight: 300 900;
 	font-display: swap;
-	src: url('/fonts/literata.woff2') format('woff2');
+	src: url('/fonts/figtree-latin-wght-normal.woff2') format('woff2');
 }
 
+/* Literata, kept for Scripture alone: the quotes and their references read as a printed Bible. It is
+   a single instance declared across 400-700, so heavier weights are the browser's own bold of it. */
 @font-face {
 	font-family: Literata;
 	font-style: italic;
@@ -32,7 +34,10 @@
 	--gold: #f4cb72;
 	--button: #111111;
 
-	--sans: system-ui, -apple-system, sans-serif;
+	--sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--serif: 'Literata', Georgia, serif;
+	/* About 68 characters: the width a paragraph stays comfortable at. */
+	--measure: 68ch;
 
 	--container: 1080px;
 	--gutter: 24px;
@@ -64,9 +69,9 @@ body {
 	margin: 0;
 	background: var(--ground);
 	color: var(--ink);
-	font-family: Literata, Georgia, serif;
+	font-family: var(--sans);
 	font-size: var(--body);
-	line-height: 1.6;
+	line-height: 1.55;
 	min-height: 100vh;
 }
 
@@ -100,4 +105,53 @@ h2,
 h3,
 p {
 	margin: 0;
+}
+
+/* Headings are heavier and tighter than body text, and balanced so none ends on a lone word. The
+   space above a heading is its section's own padding, which is always the larger of the two: the
+   small gap below keeps the heading with the text it belongs to. */
+h1 {
+	font-weight: 650;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+h2 {
+	font-weight: 620;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	text-wrap: balance;
+	margin-bottom: 0.5em;
+}
+
+h3 {
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+	margin-bottom: 0.4em;
+}
+
+/* Prose breaks where it reads best, and stays near 68 characters wide. */
+p {
+	text-wrap: pretty;
+	max-width: var(--measure);
+}
+
+.center {
+	margin-inline: auto;
+}
+
+/* Scripture: the quote and its reference, in Literata. */
+.scripture,
+blockquote p {
+	font-family: var(--serif);
+	font-style: italic;
+}
+
+.scripture-ref,
+blockquote footer {
+	font-family: var(--serif);
+	font-size: 0.9em;
+	color: var(--ink-faint);
 }

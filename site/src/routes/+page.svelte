@@ -299,7 +299,10 @@
 			For iPhone. No ads, no purchases, no subscription. Ever.
 		</p>
 		<AppStoreButton />
-		<p class="verse">“Freely ye have received, freely give.” Matthew 10:8</p>
+		<p class="verse">
+			<span class="scripture">“Freely ye have received, freely give.”</span>
+			<span class="scripture-ref">Matthew 10:8</span>
+		</p>
 	</section>
 </main>
 
@@ -323,11 +326,7 @@
 	}
 
 	h1 {
-		font-weight: 500;
 		font-size: var(--h1);
-		line-height: 1.06;
-		letter-spacing: -0.025em;
-		text-wrap: balance;
 	}
 
 	.lead {
@@ -450,10 +449,7 @@
 	}
 
 	.copy h2 {
-		font-weight: 500;
 		font-size: var(--h2);
-		line-height: 1.2;
-		letter-spacing: -0.015em;
 		text-wrap: balance;
 	}
 
@@ -542,10 +538,7 @@
 	}
 
 	.belief-quote h2 {
-		font-weight: 500;
 		font-size: var(--h2);
-		line-height: 1.2;
-		letter-spacing: -0.015em;
 	}
 
 	blockquote {
@@ -560,6 +553,7 @@
 		font-size: var(--quote);
 		line-height: 1.3;
 		text-wrap: balance;
+		max-width: 24ch;
 	}
 
 	blockquote footer {
@@ -587,10 +581,8 @@
 	}
 
 	.closing h2 {
-		font-weight: 500;
 		font-size: var(--h1);
-		line-height: 1.06;
-		letter-spacing: -0.025em;
+		line-height: 1.1;
 	}
 
 	.lead.center {
@@ -599,7 +591,15 @@
 
 	.verse {
 		margin-top: 8px;
-		font-style: italic;
 		color: var(--ink-soft);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 0.4em;
+		max-width: none;
+	}
+
+	.verse .scripture {
+		font-style: italic;
 	}
 </style>

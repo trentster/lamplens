@@ -34,11 +34,7 @@
 
 	h3 {
 		font-size: var(--card-heading);
-		font-weight: 700;
-		line-height: 1.25;
-		letter-spacing: -0.01em;
 		color: var(--ink);
-		white-space: nowrap;
 	}
 
 	p {
