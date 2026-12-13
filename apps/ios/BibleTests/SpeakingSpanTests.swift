@@ -31,4 +31,17 @@ final class SpeakingSpanTests: XCTestCase {
         XCTAssertEqual(span.verses(inChapter: psalm23), 1...2)
         XCTAssertNil(span.verses(inChapter: psalm24))
     }
+
+    /// Across a book boundary, not just a chapter one: Genesis has fifty chapters, so Genesis 50 is
+    /// index 49 and Exodus 1 is index 50. The two indices are one apart and belong to different
+    /// books, which is the case a within-book test cannot speak for.
+    func testASpanStopsAtABookBoundary() {
+        let genesis50 = 49
+        let exodus1 = 50
+        let span = SpeakingSpan(chapter: exodus1, verses: 1...1)
+        XCTAssertEqual(span.verses(inChapter: exodus1), 1...1)
+        XCTAssertNil(
+            span.verses(inChapter: genesis50),
+            "Genesis 50:1 was marked while Exodus 1 was being read")
+    }
 }
