@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 
 /// The main flows, driven through the interface. Each test starts the app with no saved data
 /// (`--uitest`), so it opens at John 1 in the KJV.
@@ -746,6 +747,76 @@ final class BibleUITests: XCTestCase {
         let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: alert)
         wait(for: [gone], timeout: 5)
     }
+    /// The words Share and Copy carry, through the real store and the Rust chapter.
+    ///
+    /// The bug this exists for: Proverbs 17:17 was copied and shared as Genesis 18:17, because the
+    /// verse's book-local chapter number was read as a whole-Bible chapter index. Four references,
+    /// a range, and two translations, so a wrong offset cannot look right in one place only.
+    ///
+    /// It runs through `--shared-check` rather than the reference picker plus the pasteboard: the
+    /// picker is unreliable from a cleared data directory, and iOS will not let the test runner read
+    /// another app's pasteboard without a system prompt. The path under test is unchanged — selection,
+    /// `chapterIndex`, the Rust chapter, the assembly — and one case below still goes through the
+    /// verse menu and Copy.
+    func testSharedTextNamesTheRightVerse() {
+        app.launchArguments = ["--uitest", "--shared-check"]
+        app.launch()
+        let report = app.staticTexts["sharedCheck"]
+        XCTAssertTrue(report.waitForExistence(timeout: 20), "no shared-text report")
+        let lines = report.label
+        func line(_ prefix: String) -> String {
+            lines.components(separatedBy: "\n").first { $0.hasPrefix(prefix) } ?? ""
+        }
+
+        let proverbsKJV = line("kjv prov 17:17 =>")
+        XCTAssertTrue(
+            proverbsKJV.contains("A friend loveth at all times"),
+            "Proverbs 17:17 shared the wrong words: \(proverbsKJV)")
+        XCTAssertTrue(
+            proverbsKJV.contains("ref[Proverbs 17:17]"),
+            "Proverbs 17:17 shared the wrong reference: \(proverbsKJV)")
+        XCTAssertTrue(proverbsKJV.contains("abbrev[KJV]"), proverbsKJV)
+
+        let proverbsRange = line("kjv prov 17:17-18 =>")
+        XCTAssertTrue(proverbsRange.contains("ref[Proverbs 17:17–18]"), proverbsRange)
+        XCTAssertTrue(
+            proverbsRange.contains("lines[2]"),
+            "a range is two verses, on two lines: \(proverbsRange)")
+        XCTAssertTrue(proverbsRange.contains("⏎"), "the two verses are separated: \(proverbsRange)")
+
+        XCTAssertTrue(
+            line("kjv gen 1:1 =>").contains("In the beginning God created"),
+            "Genesis 1:1 shared the wrong words: \(line("kjv gen 1:1 =>"))")
+        XCTAssertTrue(
+            line("kjv jn 3:16 =>").contains("For God so loved the world"),
+            "John 3:16 shared the wrong words: \(line("kjv jn 3:16 =>"))")
+
+        let proverbsWEB = line("web prov 17:17 =>")
+        XCTAssertTrue(
+            proverbsWEB.contains("A friend loves at all times"),
+            "WEB Proverbs 17:17 shared the wrong words: \(proverbsWEB)")
+        XCTAssertTrue(proverbsWEB.contains("abbrev[WEB]"), proverbsWEB)
+        let genesisWEB = line("web gen 1:1 =>")
+        XCTAssertTrue(genesisWEB.contains("In the beginning"), genesisWEB)
+        XCTAssertTrue(genesisWEB.contains("abbrev[WEB]"), genesisWEB)
+
+        // And once through the verse menu itself, on the chapter the app opens at.
+        app.launchArguments = ["--uitest"]
+        app.launch()
+        let first = verse("John 1:1")
+        XCTAssertTrue(first.waitForExistence(timeout: 15), "John 1:1 is not on the launch page")
+        first.tap()
+        let copy = app.buttons["Copy"]
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), "no Copy in the verse menu")
+        copy.tap()
+        let copied = app.staticTexts["copiedText"]
+        XCTAssertTrue(copied.waitForExistence(timeout: 5), "nothing was copied")
+        XCTAssertTrue(
+            copied.label.contains("In the beginning"), "Copy put the wrong words: \(copied.label)")
+        XCTAssertTrue(
+            copied.label.hasSuffix("— John 1:1 (KJV)"),
+            "Copy did not close with its reference: \(copied.label)")
+    }
 }
 
 extension XCUIApplication {
@@ -757,5 +828,6 @@ extension XCUIApplication {
         usleep(400_000)
         return button
     }
+
 
 }

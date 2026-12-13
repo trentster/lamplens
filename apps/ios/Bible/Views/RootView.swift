@@ -58,6 +58,27 @@ struct RootView: View {
                             .solidCard(in: Capsule(), theme: theme)
                             .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
+                    if ProcessInfo.processInfo.arguments.contains("--shared-check") {
+                        // See Store.sharedCheckReport: what Share and Copy would produce, for the
+                        // books, ranges and translations the copy test checks.
+                        Text(store.sharedCheck)
+                            .accessibilityIdentifier("sharedCheck")
+                            .font(.system(size: 1))
+                            .opacity(0.02)
+                            .frame(width: 1, height: 1)
+                            .allowsHitTesting(false)
+                    }
+                    if ProcessInfo.processInfo.arguments.contains("--uitest"), let copied = store.lastCopied {
+                        // A hook, not a control: the copied text in the tree so a UI test can read it.
+                        // The pasteboard itself is written either way; iOS just won't let the test
+                        // runner read another app's pasteboard without showing a prompt.
+                        Text(copied)
+                            .accessibilityIdentifier("copiedText")
+                            .font(.system(size: 1))
+                            .opacity(0.02)
+                            .frame(width: 1, height: 1)
+                            .allowsHitTesting(false)
+                    }
                     if store.cameFrom != nil {
                         BackPill(theme: theme)
                     }
@@ -89,7 +110,7 @@ struct RootView: View {
         .ignoresSafeArea(.keyboard, edges: .bottom)
         .animation(.smooth(duration: 0.28), value: store.barsHidden)
         .animation(.smooth(duration: 0.28), value: store.selection != nil)
-        .animation(.smooth(duration: 0.28), value: store.cameFrom)
+        .animation(.easeOut(duration: 0.25), value: store.cameFrom)
         .animation(.smooth(duration: 0.28), value: store.toast)
         .statusBarHidden(store.barsHidden)
         .preferredColorScheme(preferredScheme)

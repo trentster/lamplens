@@ -132,6 +132,9 @@ final class Store {
     private(set) var position: Position
     /// Where a jump started from, so the reader can go back. One level only.
     private(set) var cameFrom: Position?
+    /// What Copy last put on the pasteboard. Read by the UI tests through a hook, because iOS will
+    /// not let the test runner read another app's pasteboard without a prompt.
+    private(set) var lastCopied: String?
     private(set) var jump: JumpRequest?
     var selection: VerseSelection?
     /// Bumped whenever highlights, notes or bookmarks change.
@@ -429,6 +432,61 @@ final class Store {
         return words.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+
+    // MARK: Test hooks
+
+    /// A labelled report of `sharedVerse()` for a fixed set of selections, run only under
+    /// `--uitest --shared-check`. The UI test asserts on this rather than driving the reference
+    /// picker and reading the pasteboard: iOS will not let the test runner read another app's
+    /// pasteboard without a system prompt, and the picker proved unreliable from a cleared data
+    /// directory. The path exercised is the real one — selection, `chapterIndex`, the Rust chapter,
+    /// the assembly — for four books and two translations.
+    /// The report is computed once, on first read, and only in a `--shared-check` build: doing this
+    /// work inside `body` meant six chapter loads on every render, which stalled the page long
+    /// enough for the UI test's queries to time out.
+    @ObservationIgnored private lazy var sharedCheckOnce = sharedCheckReport()
+
+    /// Read once and cached: see `sharedCheckOnce`.
+    var sharedCheck: String { sharedCheckOnce }
+
+    func sharedCheckReport() -> String {
+        struct Case { let text: String; let book: String; let chapter: UInt8; let verses: [UInt8]; let translation: String }
+        let cases = [
+            Case(text: "prov 17:17", book: "Proverbs", chapter: 17, verses: [17], translation: "kjv"),
+            Case(text: "prov 17:17-18", book: "Proverbs", chapter: 17, verses: [17, 18], translation: "kjv"),
+            Case(text: "gen 1:1", book: "Genesis", chapter: 1, verses: [1], translation: "kjv"),
+            Case(text: "jn 3:16", book: "John", chapter: 3, verses: [16], translation: "kjv"),
+            Case(text: "prov 17:17", book: "Proverbs", chapter: 17, verses: [17], translation: "web"),
+            Case(text: "gen 1:1", book: "Genesis", chapter: 1, verses: [1], translation: "web"),
+        ]
+        let savedTranslation = settings.translation
+        let savedSelection = selection
+        var lines: [String] = []
+        for one in cases {
+            settings.translation = one.translation
+            guard let book = bookList.first(where: { $0.name == one.book }),
+                  let index = chapterIndex(book: book.index, chapter: one.chapter)
+            else {
+                lines.append("\(one.translation) \(one.text) => NO-BOOK")
+                continue
+            }
+            selection = VerseSelection(chapter: index, verses: Set(one.verses.map(Int.init)))
+            if let shared = sharedVerse() {
+                // Newlines become a marker so one case is always one line of the report, and the
+                // count is stated separately rather than inferred.
+                let oneLine = shared.text.replacingOccurrences(of: "\n", with: "⏎")
+                let count = shared.text.components(separatedBy: "\n").count
+                lines.append(
+                    "\(one.translation) \(one.text) => text[\(oneLine)] lines[\(count)] ref[\(shared.reference)] abbrev[\(shared.abbrev)]")
+            } else {
+                lines.append("\(one.translation) \(one.text) => NIL")
+            }
+        }
+        selection = savedSelection
+        settings.translation = savedTranslation
+        return lines.joined(separator: "\n")
+    }
+
     // MARK: Selection
 
     func tap(verse: Int, chapter: Int) {
@@ -528,27 +586,25 @@ final class Store {
         let refs = selectedRefs
         guard let first = refs.first else { return nil }
         let translation = settings.translation
+        // A VerseRef carries the chapter's number inside its own book; `bible.chapter(index:)` wants
+        // the whole-Bible index. Reading one as the other is how Proverbs 17 shared Genesis 18.
+        guard let index = chapterIndex(book: first.book, chapter: first.chapter) else { return nil }
         let content = bible.chapter(
-            translation: translation, index: UInt16(clamping: first.chapter), options: contentOptions)
-        var words: [UInt8: String] = [:]
-        for block in content.blocks {
-            for run in block.runs where !run.number {
-                words[run.verse, default: ""] += run.text
-            }
+            translation: translation, index: UInt16(clamping: index), options: contentOptions)
+        let runs = content.blocks.flatMap { block in
+            block.runs.map { VerseText.Run(verse: $0.verse, text: $0.text, isNumber: $0.number) }
         }
-        let lines = refs.compactMap { ref -> String? in
-            let line = words[ref.verse]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            return line.isEmpty ? nil : line
-        }
-        guard !lines.isEmpty else { return nil }
+        guard let text = VerseText.assemble(runs, verses: refs.map(\.verse)) else { return nil }
         let abbrev = translations.first { $0.id == translation }?.abbrev ?? translation.uppercased()
         return SharedVerse(
-            text: lines.joined(separator: "\n"), reference: selectionLabel, abbrev: abbrev,
+            text: text, reference: selectionLabel, abbrev: abbrev,
             icon: UIImage(named: "AppIcon") ?? UIImage(named: "NowPlayingArtwork"))
     }
 
     func copySelection() {
-        UIPasteboard.general.string = sharedVerse()?.marked ?? selectionText
+        let copied = sharedVerse()?.marked ?? selectionText
+        UIPasteboard.general.string = copied
+        lastCopied = copied
         show("Copied \(selectionLabel)")
         selection = nil
     }
