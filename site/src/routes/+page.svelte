@@ -24,19 +24,25 @@
 
 	const shots = [
 		{
-			src: '/screenshots/read.jpg',
+			src: '/screenshots/read.webp',
+			w: 640,
+			h: 1386,
 			alt: 'John 3 in the King James Version, typeset on sepia paper',
 			title: 'Read',
 			body: 'Typeset like a printed Bible, in light, sepia or dark.'
 		},
 		{
-			src: '/screenshots/listen.jpg',
+			src: '/screenshots/listen.webp',
+			w: 640,
+			h: 1386,
 			alt: 'Read Aloud playing John 3 in sepia, with the Listening bar and its timer',
 			title: 'Listen',
 			body: 'A natural voice reads to you, even as you drift off to sleep.'
 		},
 		{
-			src: '/screenshots/dig-deeper.jpg',
+			src: '/screenshots/dig-deeper.webp',
+			w: 640,
+			h: 1386,
 			alt: 'The Hebrew words of Genesis 1:1 in sepia, each with its pronunciation and meaning',
 			title: 'Dig deeper',
 			body: 'Any word, down to the Hebrew or Greek behind it.'
@@ -87,13 +93,17 @@
 		</div>
 		<div class="hero-shot">
 			<DeviceFrame
-				src="/screenshots/hero-read-aloud.jpg"
+				src="/screenshots/hero-read-aloud.webp"
 				alt="Lamplens in sepia, reading John 3 aloud, with a bar in the margin beside the highlighted verse being read"
 				width="min(290px, 68vw)"
 				radius={44}
 				bezel={9}
 				screenRadius={35}
 				shadow="var(--shadow-hero)"
+				intrinsicWidth={560}
+				intrinsicHeight={1212}
+				loading="eager"
+				decoding="async"
 			/>
 		</div>
 	</section>
@@ -103,7 +113,13 @@
 		<div class="row" tabindex="0" role="group" aria-label="App screenshots">
 			{#each shots as shot (shot.title)}
 				<figure>
-					<DeviceFrame src={shot.src} alt={shot.alt} width="100%" />
+					<DeviceFrame
+						src={shot.src}
+						alt={shot.alt}
+						width="100%"
+						intrinsicWidth={shot.w}
+						intrinsicHeight={shot.h}
+					/>
 					<figcaption>
 						<strong>{shot.title}</strong>
 						<span>{shot.body}</span>
@@ -165,11 +181,13 @@
 		</div>
 		<div class="side">
 			<DeviceFrame
-				src="/screenshots/voices.jpg"
+				src="/screenshots/voices.webp"
 				alt="The four voices in sepia: Freya, Spencer, Harper and Russell, each with how it sounds"
 				width="260px"
 				radius={40}
 				screenRadius={32}
+				intrinsicWidth={500}
+				intrinsicHeight={1083}
 			/>
 		</div>
 	</section>
@@ -207,11 +225,13 @@
 		</div>
 		<div class="side">
 			<DeviceFrame
-				src="/screenshots/notes.jpg"
+				src="/screenshots/notes.webp"
 				alt="A verse in sepia, tapped, offering six highlight colours, a note and a bookmark"
 				width="260px"
 				radius={40}
 				screenRadius={32}
+				intrinsicWidth={500}
+				intrinsicHeight={1083}
 			/>
 		</div>
 	</section>
