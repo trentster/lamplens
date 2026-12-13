@@ -29,7 +29,7 @@
 			h: 1386,
 			alt: 'John 3 in the King James Version, typeset on sepia paper',
 			title: 'Read',
-			body: 'Typeset like a printed Bible, in light, sepia or dark.'
+			body: 'Typeset like a printed Bible.'
 		},
 		{
 			src: '/screenshots/listen.webp',
@@ -37,7 +37,7 @@
 			h: 1386,
 			alt: 'Read Aloud playing John 3 in sepia, with the Listening bar and its timer',
 			title: 'Listen',
-			body: 'A natural voice reads to you, even as you drift off to sleep.'
+			body: 'A natural voice reads to you.'
 		},
 		{
 			src: '/screenshots/dig-deeper.webp',
@@ -45,7 +45,7 @@
 			h: 1386,
 			alt: 'The Hebrew words of Genesis 1:1 in sepia, each with its pronunciation and meaning',
 			title: 'Dig deeper',
-			body: 'Any word, down to the Hebrew or Greek behind it.'
+			body: 'Any word, back to its Hebrew or Greek.'
 		}
 	];
 </script>
@@ -405,7 +405,8 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 20px;
+		/* The caption carries its own 28 px and 6 px; no flex gap on top of them. */
+		gap: 0;
 	}
 
 	figure img {
@@ -419,15 +420,22 @@
 
 	figcaption strong {
 		display: block;
+		font-size: 20px;
 		font-weight: 600;
-		font-size: var(--h3);
 		letter-spacing: -0.01em;
 		color: var(--ink);
 		text-wrap: balance;
+		margin-top: 28px;
+		margin-bottom: 6px;
 	}
 
 	figcaption span {
-		color: var(--ink-soft);
+		/* Block, so its top edge lands where the 6 px margin says: an inline box sits inside the
+		   figcaption's inherited 1.55 line box, which added 4–5 px of half-leading above it. */
+		display: block;
+		font-size: 16px;
+		line-height: 1.45;
+		color: #7a6f62;
 		text-wrap: balance;
 	}
 
