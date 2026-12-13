@@ -52,10 +52,8 @@
 	}
 
 	h1 {
-		font-weight: 500;
+		/* The one hero style, shared with the home page. */
 		font-size: clamp(40px, 5.6vw, 60px);
-		line-height: 1.1;
-		letter-spacing: -0.025em;
 	}
 
 	.lead {

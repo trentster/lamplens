@@ -5,8 +5,10 @@
 </script>
 
 <div class="card">
-	<span class="tile">{@render icon()}</span>
-	<h3>{title}</h3>
+	<div class="head">
+		<span class="ico">{@render icon()}</span>
+		<h3>{title}</h3>
+	</div>
 	<p>{@render children()}</p>
 </div>
 
@@ -14,31 +16,43 @@
 	.card {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
-		background: var(--surface);
-		border-radius: 24px;
-		padding: clamp(24px, 3.4vw, 36px);
+		gap: 10px;
+		background: var(--card);
+		border: 1px solid var(--card-border);
+		border-radius: 22px;
+		padding: 32px 30px 34px;
 	}
 
-	.tile {
+	/* The icon sits on the heading's own line, level with the text: no tile behind it. */
+	.head {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.ico {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		align-self: flex-start;
-		width: 52px;
-		height: 52px;
-		border-radius: 14px;
-		background: var(--gold);
-		margin-bottom: 8px;
+		color: var(--accent);
+		flex: none;
+	}
+
+	.ico :global(svg) {
+		width: 20px;
+		height: 20px;
+		/* The page draws these with a fixed stroke; they take the accent from here. */
+		stroke: currentColor;
 	}
 
 	h3 {
-		font-size: var(--card-heading);
+		font-size: 22px;
 		color: var(--ink);
 	}
 
+	/* Full card width: the card's own padding is the only measure these lines need. */
 	p {
-		font-size: var(--body);
+		max-width: none;
 		color: var(--ink-soft);
 	}
 </style>

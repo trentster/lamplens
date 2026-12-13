@@ -109,6 +109,7 @@
 	</section>
 
 	<section aria-labelledby="see-title" class="see">
+		<p class="eyebrow">At a glance</p>
 		<h2 id="see-title">Read. Listen. Dig deeper.</h2>
 		<div class="row" tabindex="0" role="group" aria-label="App screenshots">
 			{#each shots as shot (shot.title)}
@@ -131,6 +132,7 @@
 
 	<section aria-labelledby="go-title" class="pair">
 		<div class="copy">
+			<p class="eyebrow">Works anywhere</p>
 			<h2 id="go-title">Your Bible goes where you go</h2>
 			<p class="lead tight">
 				Every translation, voice and dictionary lives on your phone. Leave the city and the signal
@@ -150,6 +152,7 @@
 
 	<section aria-labelledby="sleep-title" class="pair reversed">
 		<div class="copy">
+			<p class="eyebrow">Sleep timer</p>
 			<h2 id="sleep-title">Fall asleep to Scripture</h2>
 			<p class="lead tight">
 				Set a timer and put your phone down. Lamplens reads on, chapter after chapter, then fades out
@@ -169,6 +172,7 @@
 
 	<section aria-labelledby="voices-title" class="pair">
 		<div class="copy">
+			<p class="eyebrow">Read aloud</p>
 			<h2 id="voices-title">Four voices. Choose the one you like.</h2>
 			<p class="lead tight">
 				Freya and Spencer are British, Harper and Russell are American. Every voice is built in and
@@ -194,6 +198,7 @@
 
 	<section aria-labelledby="private-title" class="pair reversed">
 		<div class="copy">
+			<p class="eyebrow">Private</p>
 			<h2 id="private-title">No signal. No account. No one watching.</h2>
 			<p class="lead tight">
 				Lamplens never connects to the internet, not even once. Your highlights, notes and bookmarks
@@ -213,6 +218,7 @@
 
 	<section aria-labelledby="notes-title" class="pair reversed">
 		<div class="copy">
+			<p class="eyebrow">Highlights and notes</p>
 			<h2 id="notes-title">Mark what matters to you.</h2>
 			<p class="lead tight">
 				Tap a verse to highlight it in one of six colours, write a note on it, or save it as a
@@ -238,6 +244,7 @@
 
 	<section aria-labelledby="share-title" class="pair">
 		<div class="copy">
+			<p class="eyebrow">Sharing</p>
 			<h2 id="share-title">Share what speaks to you</h2>
 			<p class="lead tight">
 				When a verse lands, send it to someone who needs it. It arrives as a clean text, with the
@@ -249,6 +256,7 @@
 	</section>
 
 	<section aria-labelledby="why-title" class="why">
+		<p class="eyebrow">The details</p>
 		<h2 id="why-title">Made for unhurried reading</h2>
 		<div class="grid">
 			<FeatureCard title={cards[0].title}>
@@ -276,6 +284,7 @@
 		<PaperPanel>
 			<div class="belief-inner">
 				<div class="belief-quote">
+					<p class="eyebrow">Why it’s free</p>
 					<h2 id="belief-title">What we believe</h2>
 					<blockquote>
 						<p>“The word of God is not bound.”</p>
@@ -333,7 +342,7 @@
 		font-size: var(--lead);
 		line-height: 1.55;
 		color: var(--ink-soft);
-		max-width: 500px;
+		max-width: 30em;
 	}
 
 	.buy {
@@ -366,19 +375,15 @@
 	}
 
 	.see h2,
-	.why h2 {
-		font-weight: 500;
-		font-size: var(--h2);
-		line-height: 1.2;
-		letter-spacing: -0.015em;
-		text-wrap: balance;
-	}
-
-	.see h2 {
+	.see .eyebrow {
 		max-width: 1128px;
 		margin: 0 auto;
 		padding: 0 var(--gutter);
 		text-align: center;
+	}
+
+	.see .eyebrow {
+		margin-bottom: var(--below-eyebrow);
 	}
 
 	/* Read, Listen, Dig deeper. A fluid grid that wraps itself: one column on a phone, three across
@@ -415,29 +420,48 @@
 
 	figcaption strong {
 		display: block;
-		font-weight: 700;
-		font-size: 22px;
+		font-weight: 600;
+		font-size: var(--h3);
 		letter-spacing: -0.01em;
 		color: var(--ink);
+		text-wrap: balance;
 	}
 
 	figcaption span {
 		color: var(--ink-soft);
-		font-size: 17px;
+		text-wrap: balance;
 	}
 
 	.pair {
 		max-width: var(--container);
 		margin: 0 auto;
 		padding: var(--section) var(--gutter);
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 32px;
 		align-items: center;
-		gap: 48px 40px;
 	}
 
-	.pair.reversed {
-		flex-direction: row-reverse;
+	/* Stacked on a phone in the same order every time: words, then the picture. */
+	.pair .side {
+		order: 2;
+	}
+
+	/* The one media query on the site: the design asks for a 1fr / 1.15fr split with the text level
+	   with the middle of the picture, which a clamp cannot express. */
+	@media (min-width: 760px) {
+		.pair {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+			gap: 72px;
+		}
+
+		.pair.reversed .copy {
+			order: 2;
+		}
+
+		.pair.reversed .side {
+			order: 1;
+		}
 	}
 
 	.copy {
@@ -446,11 +470,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 20px;
-	}
-
-	.copy h2 {
-		font-size: var(--h2);
-		text-wrap: balance;
 	}
 
 	.lead.tight {
@@ -473,7 +492,7 @@
 
 	.points strong {
 		display: block;
-		font-weight: 700;
+		font-weight: 600;
 		font-size: 20px;
 		letter-spacing: -0.01em;
 		color: var(--ink);
@@ -497,6 +516,7 @@
 		width: 100%;
 		max-width: 520px;
 		height: auto;
+		border-radius: 24px;
 	}
 
 	.why {
@@ -506,19 +526,20 @@
 	}
 
 	.why h2 {
-		margin-bottom: 40px;
+		margin-bottom: var(--below-heading);
 	}
 
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
 		gap: 20px;
+		margin-top: var(--below-heading);
 	}
 
 	.belief {
 		max-width: var(--container);
 		margin: 0 auto;
-		padding: clamp(24px, 3vw, 40px) var(--gutter);
+		padding: var(--section) var(--gutter);
 	}
 
 	.belief-inner {
@@ -538,7 +559,7 @@
 	}
 
 	.belief-quote h2 {
-		font-size: var(--h2);
+		margin-bottom: var(--below-heading);
 	}
 
 	blockquote {
@@ -572,7 +593,7 @@
 	.closing {
 		max-width: var(--container);
 		margin: 0 auto;
-		padding: clamp(56px, 8vw, 104px) var(--gutter);
+		padding: var(--section) var(--gutter);
 		display: flex;
 		flex-direction: column;
 		align-items: center;

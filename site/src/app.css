@@ -1,4 +1,5 @@
-/* Lamplens, from the design handover v1.0. One ground, one family, no media queries. */
+/* Lamplens, from the design handover v1.0. One warm ground, one family, no media queries: every size
+   below is a clamp, so a phone and a desktop get their own scale from the same rule. */
 
 /* Figtree, the variable weight file, Latin subset (SIL OFL, static/fonts/OFL.txt). Self-hosted:
    the page makes no external font request. One file covers 300-900, so every weight below is the
@@ -22,37 +23,46 @@
 }
 
 :root {
-	--ground: #e7eaf2;
-	--surface: #f5f6fa;
+	/* Warm paper, so the page and the app's sepia screens are the same family. */
+	--ground: #faf6ee;
+	--card: #fffdf8;
+	--card-border: #eee5d3;
 	--paper: #f6eedc;
-	--ink: #1c1d21;
-	--ink-soft: #474a55;
-	--ink-faint: #5a5d69;
-	--rule: #c9cedb;
+	--ink: #1f1b16;
+	--ink-soft: #4a4239;
+	--ink-faint: #8a7f70;
+	--rule: #e7ddc9;
 	--paper-ink: #3a2e22;
 	--paper-ink-soft: #6b5a47;
+	--accent: #2f4a8a;
 	--gold: #f4cb72;
 	--button: #111111;
 
 	--sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--serif: 'Literata', Georgia, serif;
-	/* About 68 characters: the width a paragraph stays comfortable at. */
-	--measure: 68ch;
+	/* About 30 em of section text: the measure the design asks for. */
+	--measure: 30em;
 
 	--container: 1080px;
 	--gutter: 24px;
-	--section: clamp(40px, 5.5vw, 72px);
 
-	--h1: clamp(40px, 6vw, 66px);
-	--h2: clamp(30px, 3.6vw, 40px);
+	/* One rhythm between sections: 104 px on a desktop, 64 px on a phone. */
+	--section: clamp(64px, 8vw, 104px);
+	/* Heading to its own text, and eyebrow to heading. */
+	--below-heading: 18px;
+	--below-eyebrow: 12px;
+
+	--h1: clamp(40px, 6vw, 64px);
+	--h2: clamp(30px, 4vw, 44px);
 	--h2-text: clamp(24px, 2.8vw, 28px);
+	--h3: 22px;
 	--quote: clamp(24px, 2.8vw, 30px);
-	--card-heading: clamp(20px, 5.6vw, 24px);
 	--lead: 21px;
-	--body: 18px;
+	/* 18.5 px on a desktop, 17 px on a phone, without a media query. */
+	--body: clamp(17px, 0.5vw + 15.1px, 18.5px);
 
-	--shadow-phone: 0 28px 44px -26px rgba(28, 29, 33, 0.5);
-	--shadow-hero: 0 32px 56px -28px rgba(28, 29, 33, 0.5);
+	--shadow-phone: 0 28px 44px -26px rgba(58, 46, 34, 0.45);
+	--shadow-hero: 0 32px 56px -28px rgba(58, 46, 34, 0.45);
 }
 
 *,
@@ -68,7 +78,7 @@ html {
 body {
 	margin: 0;
 	background: var(--ground);
-	color: var(--ink);
+	color: var(--ink-soft);
 	font-family: var(--sans);
 	font-size: var(--body);
 	line-height: 1.55;
@@ -76,15 +86,15 @@ body {
 }
 
 a {
-	color: var(--ink);
+	color: var(--accent);
 }
 
 a:hover {
-	color: var(--ink-soft);
+	color: var(--ink);
 }
 
 a:focus-visible {
-	outline: 2px solid var(--ink);
+	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 	border-radius: 6px;
 }
@@ -107,32 +117,46 @@ p {
 	margin: 0;
 }
 
-/* Headings are heavier and tighter than body text, and balanced so none ends on a lone word. The
-   space above a heading is its section's own padding, which is always the larger of the two: the
-   small gap below keeps the heading with the text it belongs to. */
+/* One style for every heading, so no section reads lighter than its neighbour. Balanced, so none
+   ends on a lone word; the small gap below keeps a heading with the text it introduces. */
 h1 {
+	font-size: var(--h1);
 	font-weight: 650;
 	letter-spacing: -0.02em;
-	line-height: 1.1;
+	line-height: 1.08;
 	text-wrap: balance;
+	color: var(--ink);
 }
 
 h2 {
-	font-weight: 620;
-	letter-spacing: -0.02em;
-	line-height: 1.2;
+	font-size: var(--h2);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+	line-height: 1.12;
 	text-wrap: balance;
-	margin-bottom: 0.5em;
+	color: var(--ink);
+	margin-bottom: var(--below-heading);
 }
 
 h3 {
+	font-size: var(--h3);
 	font-weight: 600;
 	letter-spacing: -0.01em;
 	text-wrap: balance;
-	margin-bottom: 0.4em;
+	color: var(--ink);
 }
 
-/* Prose breaks where it reads best, and stays near 68 characters wide. */
+/* The small label above a section heading: uppercase, letter-spaced, in the accent. */
+.eyebrow {
+	font-size: 13px;
+	font-weight: 650;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--accent);
+	margin-bottom: var(--below-eyebrow);
+}
+
+/* Prose breaks where it reads best, and stays near 30 em wide. */
 p {
 	text-wrap: pretty;
 	max-width: var(--measure);
