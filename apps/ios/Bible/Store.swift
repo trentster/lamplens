@@ -711,13 +711,15 @@ final class Store {
     /// The verses Read Aloud is saying, when it is saying them on the chapter on screen. Usually one;
     /// a verse that ends in a comma is spoken on into the next one, and the mark covers them both —
     /// the same span the Mac tints (`spoken_span`).
-    var speakingVerses: ClosedRange<Int>? {
+    var speakingSpan: SpeakingSpan? {
         guard settings.highlightSentence,
             speaker.phase.isOn, speaker.chapter == position.chapter,
             let verse = speaker.speaking
         else { return nil }
         let first = Int(verse)
-        return first...max(first, Int(speaker.speakingUntil ?? verse))
+        // `speaker.chapter` is optional; the guard has already proved it is the chapter on screen.
+        return SpeakingSpan(
+            chapter: position.chapter, verses: first...max(first, Int(speaker.speakingUntil ?? verse)))
     }
 
     /// A word held down on the page: its card explains it. Nothing else changes — the reading

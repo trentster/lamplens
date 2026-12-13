@@ -90,6 +90,7 @@ targets:
       - path: Bible/ReadAloud/VoiceOrder.swift
       - path: Bible/ReadAloud/VerseSkip.swift
       - path: Bible/Share/VerseText.swift
+      - path: Bible/Reader/SpeakingSpan.swift
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(BIBLE_BUNDLE_ID).tests

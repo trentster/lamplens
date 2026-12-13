@@ -18,7 +18,7 @@ struct RootView: View {
             ZStack(alignment: .top) {
                 ReaderContainer(
                     store: store, theme: theme, style: typography(theme), translation: store.settings.translation,
-                    readingLine: safeTop + 60, selection: store.selection, speaking: store.speakingVerses,
+                    readingLine: safeTop + 60, selection: store.selection, speaking: store.speakingSpan,
                     voice: store.followingVoice,
                     marksVersion: store.marksVersion,
                     jump: store.jump

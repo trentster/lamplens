@@ -80,9 +80,10 @@ final class ReaderView: UIScrollView, UIScrollViewDelegate {
         }
     }
 
-    /// The verses Read Aloud is saying, or `nil`. Kept to whole-chapter comparison below, so verse
-    /// numbers from another chapter cannot tint the page you are looking at.
-    var speaking: ClosedRange<Int>? {
+    /// The verses Read Aloud is saying and the chapter it is saying them in, or `nil`. Compared
+    /// whole-chapter below, so verse numbers from another chapter cannot mark the page you are
+    /// looking at: two chapters are on screen at once, and both have a verse 1.
+    var speaking: SpeakingSpan? {
         didSet {
             if speaking != oldValue { redrawTiles() }
         }
@@ -545,7 +546,8 @@ final class ReaderView: UIScrollView, UIScrollViewDelegate {
             p.layout.draw(
                 area.offsetBy(dx: 0, dy: -p.y),
                 decorations: .init(
-                    theme: theme, selected: selected, speaking: speaking,
+                    theme: theme, selected: selected,
+                    speaking: speaking?.verses(inChapter: p.layout.index),
                     lookedUp: lookedUp?.chapter == p.layout.index ? lookedUp?.range : nil))
             ctx.restoreGState()
         }
