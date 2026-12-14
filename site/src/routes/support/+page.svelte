@@ -1,5 +1,29 @@
 <script lang="ts">
-	import TextPage from '#lib/TextPage.svelte';
+	import PageShell from '#lib/PageShell.svelte';
+	import Card from '#lib/Card.svelte';
+
+	const cards = [
+		{
+			title: 'Back up or move your notes',
+			body: 'In Settings, under Your notes, choose Export as text (Markdown) or Export for other apps (JSON). Your iCloud or computer backups include them too.'
+		},
+		{
+			title: 'Make the text bigger or smaller',
+			body: 'In Settings, under Reading, use Text size. Lamplens also follows your iPhone’s own text size.'
+		},
+		{
+			title: 'Change the reading voice',
+			body: 'In Settings, under Read aloud, choose from four natural voices. Tap play beside each to hear it first.'
+		},
+		{
+			title: 'Translations',
+			body: 'KJV, WEB, BSB, ASV, Young’s Literal, Darby and Webster are built in and work offline. All are in the public domain.'
+		},
+		{
+			title: 'Find your app version',
+			body: 'In Settings, choose About and licences.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -10,45 +34,35 @@
 	/>
 </svelte:head>
 
-<TextPage
-	title="Support"
-	lead="Questions or problems? Email us, or use Send feedback in the app: it writes the email for you, with your device and app version already filled in."
-	contactLabel="Email support"
-	lastUpdated="Last updated 13 December 2026."
-	image={{
-		src: '/illustrations/sleep-1.0.svg',
-		alt: 'Someone asleep in bed at night as Lamplens reads aloud from the phone on the nightstand.'
-	}}
+<PageShell
+	eyebrow="Support"
+	title="How can we help?"
+	lead="Quick answers to common questions. If yours isn’t here, write to us and a real person will reply."
+	contactTitle="Still need help?"
+	contactLine="Use Send feedback in Settings: it writes the email for you, with your device and app version filled in."
+	lastUpdated="Last updated 14 December 2026."
 >
-	{#snippet sections()}
-		<h2>Back up or move your notes</h2>
-		<p>In Settings, under Your notes, choose Export as text (Markdown) or Export for other apps (JSON). Your iCloud or computer backups also include them.</p>
-
-		<h2>Make the text bigger or smaller</h2>
-		<p>In Settings, under Reading, use Text size. The app also follows your device’s text size.</p>
-
-		<h2>Find your app version</h2>
-		<p>In Settings, choose About and licences.</p>
-
-		<h2>Translations</h2>
-		<p>The King James Version, World English Bible, Berean Standard Bible, American Standard Version, Young’s Literal Translation, Darby and Webster are built in and work offline. All are in the public domain.</p>
-
-		<h2>Privacy</h2>
-		<p>Lamplens collects no data and never goes online. Read the <a href="/privacy/">privacy policy</a>.</p>
-	{/snippet}
-</TextPage>
+	<div class="grid">
+		{#each cards as card (card.title)}
+			<Card>
+				<h3>{card.title}</h3>
+				<p>{card.body}</p>
+			</Card>
+		{/each}
+		<Card>
+			<h3>Privacy</h3>
+			<p>Lamplens collects no data and never goes online. Read the <a href="/privacy/">privacy policy</a>.</p>
+		</Card>
+	</div>
+</PageShell>
 
 <style>
-	h2 {
-		margin: 28px 0 0;
-		font-weight: 500;
-		font-size: var(--h2-text);
-		line-height: 1.25;
-		letter-spacing: -0.01em;
-	}
-
-	p {
-		color: var(--ink);
+	/* Three across on a desktop, one on a phone: the floor is what makes the phone stack, so no
+	   media query is needed. */
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+		gap: 20px;
 	}
 
 	p :global(a) {
