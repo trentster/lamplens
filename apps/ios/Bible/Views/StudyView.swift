@@ -41,6 +41,7 @@ struct StudyView: View {
                             Label("Remove", systemImage: "trash")
                         }
                     }
+                    .listRowBackground(Color(theme.paper))
                 }
             }
             .listStyle(.plain)
