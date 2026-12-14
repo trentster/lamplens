@@ -79,7 +79,10 @@ final class ChapterLayout {
         headings = set.headings
 
         let column = t.column
-        let top = content.book == 18 ? 0 : t.s(16)
+        // Every book gets the same top gap, Psalms included. Psalm chapters used to start flush with
+        // no comment saying why, which put "PSALM 23" under the toolbar's fade and made it read pale
+        // beside other books' labels.
+        let top = t.s(16)
         let origin = CGPoint(x: column.x, y: top)
         let container = NSTextContainer(size: CGSize(width: column.width, height: .greatestFiniteMagnitude))
         container.lineFragmentPadding = 0
