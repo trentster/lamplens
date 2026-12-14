@@ -120,7 +120,9 @@ struct BookPicker: View {
         // A fixed identity, so a wording change can never break a test: the row's label is what the
         // reader sees, this is what it is.
         .accessibilityIdentifier("book-\(book.index)")
-        .listRowBackground(current ? Color(theme.accentSoft) : nil)
+        // `nil` left every book but the one being read on the system's white; this list is inset, so
+        // the rest of its rows use the theme's fill and this one matches them.
+        .listRowBackground(current ? Color(theme.accentSoft) : Color(theme.fillStrong))
         .accessibilityAddTraits(current ? [.isSelected] : [])
     }
 

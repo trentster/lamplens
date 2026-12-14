@@ -57,10 +57,15 @@ struct SearchView: View {
                             .onAppear {
                                 if hit.verse == hits.last?.verse { more() }
                             }
+                            // Plain-list rows have no background of their own, so without this the
+                            // text sat on the system's white while the list's paper showed behind
+                            // the header only.
+                            .listRowBackground(Color(theme.paper))
                         }
                     } header: {
                         Text(summary)
                             .textCase(nil)
+                            .listRowBackground(Color(theme.paper))
                     }
                 }
             }
