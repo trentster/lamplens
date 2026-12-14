@@ -37,6 +37,11 @@ struct SearchView: View {
 
     var body: some View {
         NavigationStack {
+            // Paper behind the list: a sheet that hosts `.searchable` does not get the sheet's own
+            // presentation background, and clearing the list's background alone showed the dimmed
+            // reader through it instead.
+            ZStack {
+                Color(theme.paper).ignoresSafeArea()
             List {
                 if !hits.isEmpty {
                     Section {
@@ -60,6 +65,8 @@ struct SearchView: View {
                 }
             }
             .listStyle(.plain)
+            .paperList(theme)
+            }
             .overlay { emptyState }
             .searchable(
                 text: $query, isPresented: $focused, placement: .navigationBarDrawer(displayMode: .always),

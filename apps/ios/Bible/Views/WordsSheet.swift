@@ -87,12 +87,7 @@ struct OriginalWordsList: View {
             .listRowBackground(Color(theme.fillStrong))
         }
         .listStyle(.insetGrouped)
-        // The sheet is paper, not a system list: in sepia and in dark it came out white, so the
-        // words sat on the one background the app never uses.
-        .scrollContentBackground(.hidden)
-        .background(Color(theme.paper))
-        .toolbarBackground(Color(theme.paper), for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .paperList(theme)
     }
 
     private func wordRow(_ word: OriginalWord) -> some View {
@@ -202,10 +197,7 @@ struct EntryView: View {
             }
         }
         .listStyle(.insetGrouped)
-        .scrollContentBackground(.hidden)
-        .background(Color(theme.paper))
-        .toolbarBackground(Color(theme.paper), for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .paperList(theme)
         .navigationTitle(Text(entry?.lemma ?? word.strong).accessibilityLabel(spoken))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -179,6 +179,7 @@ struct SettingsView: View {
                 }
                 .listRowBackground(Color(theme.fillStrong))
             }
+            .paperList(theme)
             .sheet(isPresented: $mailing) {
                 FeedbackMail(isPresented: $mailing).ignoresSafeArea()
             }
@@ -240,6 +241,7 @@ struct ReadAloudSettings: View {
             // and since Read opens paused this one only opened a paused bar behind the sheet.
             VoiceList()
         }
+        .paperList(theme)
         .navigationTitle("Read aloud")
         .navigationBarTitleDisplayMode(.inline)
         .onDisappear { speaker.stopAudition() }

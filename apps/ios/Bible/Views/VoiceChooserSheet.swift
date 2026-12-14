@@ -76,6 +76,7 @@ struct VoiceChooserSheet: View {
                 }
                 .listRowBackground(Color(theme.fillStrong))
             }
+            .paperList(theme)
             .navigationTitle("Choose a reading voice")
             .navigationBarTitleDisplayMode(.inline)
             .onDisappear { speaker.stopAudition() }

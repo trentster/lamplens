@@ -44,6 +44,7 @@ struct StudyView: View {
                 }
             }
             .listStyle(.plain)
+            .paperList(theme)
             .overlay {
                 if items.isEmpty { empty }
             }

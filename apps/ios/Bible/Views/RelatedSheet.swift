@@ -54,6 +54,7 @@ struct RelatedSheet: View {
                         .listRowBackground(Color(theme.fillStrong))
                     }
                     .listStyle(.insetGrouped)
+                    .paperList(theme)
                 }
             }
             .navigationTitle("Related to \(label)")

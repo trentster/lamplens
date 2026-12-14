@@ -67,6 +67,7 @@ struct AboutView: View {
             }
             .listRowBackground(Color(theme.fillStrong))
         }
+        .paperList(theme)
         .navigationTitle("About and licences")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -55,7 +55,9 @@ struct NoteEditor: View {
         .onAppear {
             text = store.note(ref)
             existed = !text.isEmpty
-            focused = true
+            // The keyboard is for writing, not for reading: an existing note opens without it, and a
+            // tap on the text starts editing. A new note opens ready to type.
+            focused = !existed
         }
     }
 
