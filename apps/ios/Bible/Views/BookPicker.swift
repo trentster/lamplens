@@ -179,6 +179,9 @@ struct BookPicker: View {
             .padding(.horizontal, 16)
             .padding(.top, 8)
         }
+        // Pushed inside the sheet's NavigationStack with no background of its own, this page was
+        // system white in light and sepia, and system black in dark.
+        .paperPage(theme)
     }
 
     // MARK: - Page 3: the verses
@@ -237,6 +240,7 @@ struct BookPicker: View {
             .padding(.horizontal, 16)
             .padding(.top, 10)
         }
+        .paperPage(theme)
     }
 
     private func goTyped() {

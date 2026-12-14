@@ -53,6 +53,20 @@ extension View {
     /// the sheet's NavigationStack draws the system's grouped background over it — white in light and
     /// sepia, near-black in dark — so the hide has to happen on the list itself.
     func paperList(_ theme: Theme) -> some View { modifier(PaperList(theme: theme)) }
+
+    /// For pushed pages whose content is a ScrollView rather than a List: same paper, same bar.
+    func paperPage(_ theme: Theme) -> some View { modifier(PaperPage(theme: theme)) }
+}
+
+struct PaperPage: ViewModifier {
+    let theme: Theme
+
+    func body(content: Content) -> some View {
+        content
+            .background(Color(theme.paper))
+            .toolbarBackground(Color(theme.paper), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
+    }
 }
 
 struct PaperList: ViewModifier {
