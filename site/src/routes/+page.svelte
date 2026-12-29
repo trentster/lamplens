@@ -63,7 +63,7 @@
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="https://lamplens.app/" />
-	<meta property="og:image" content="https://lamplens.app/og.png" />
+	<meta property="og:image" content="https://lamplens.app/og-card.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
 	<meta
@@ -71,7 +71,7 @@
 		content="A link card: the Lamplens app reading John 3 in sepia with the playback bar running, beside the lamp logo and the words Free forever, 100% offline, Instant search, and a Download on the App Store badge."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image" content="https://lamplens.app/og.png" />
+	<meta name="twitter:image" content="https://lamplens.app/og-card.png" />
 	<meta
 		name="twitter:image:alt"
 		content="A link card: the Lamplens app reading John 3 in sepia with the playback bar running, beside the lamp logo and the words Free forever, 100% offline, Instant search, and a Download on the App Store badge."
