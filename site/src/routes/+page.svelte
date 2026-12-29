@@ -68,13 +68,13 @@
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="A woman explores a tropical island beach, a yacht anchored in the cove, listening to Lamplens from her backpack."
+		content="A link card: the Lamplens app reading John 3 in sepia with the playback bar running, beside the lamp logo and the words Free forever, 100% offline, Instant search, and a Download on the App Store badge."
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:image" content="https://lamplens.app/og.png" />
 	<meta
 		name="twitter:image:alt"
-		content="A woman explores a tropical island beach, a yacht anchored in the cove, listening to Lamplens from her backpack."
+		content="A link card: the Lamplens app reading John 3 in sepia with the playback bar running, beside the lamp logo and the words Free forever, 100% offline, Instant search, and a Download on the App Store badge."
 	/>
 </svelte:head>
 
